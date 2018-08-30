@@ -1,4 +1,4 @@
-# generador-de-funciones
+# Generador de Funciones Arbitrarias
 
 Cálculo, diseño y desarrollo de generador de funciones capaz de entregar en su salida señales arbitraria, sinusoidal, cuadrada y triangular.
 

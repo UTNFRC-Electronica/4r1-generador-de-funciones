@@ -32,8 +32,10 @@ MainWindow::MainWindow(QWidget *parent) :
     opcFreq->inic(1);
     opcFreq->move(161,130);
     opcdivx->inic(2);
+    opcdivx->move(351,130);
     opcdivy->inic(3);
-    sOndas->move(241,68);
+    opcdivy->move(161,130);
+    sOndas->move(241,70);
 
     ui->grafico->xAxis->setBasePen(QPen(Qt::blue,1));
     ui->grafico->yAxis->setBasePen(QPen(Qt::blue,1));
@@ -95,6 +97,25 @@ void MainWindow::actualizar()
     int c2;
     QString qtemp,qtemp2;
     configuracion_act.escribir_mem(&configuracion_act);
+
+    switch (configuracion_act.onda) {
+    case 0: {
+        ui->pBond->setIcon(QIcon(":/seno.png"));
+        break;
+    }
+    case 1: {
+        ui->pBond->setIcon(QIcon(":/cuadrada.png"));
+        break;
+    }
+    case 2: {
+        ui->pBond->setIcon(QIcon(":/triangular.png"));
+        break;
+    }
+    case 3: {
+        ui->pBond->setIcon(QIcon(":/arb.png"));
+        break;
+    }
+    }
 
     lim_sup1=1000/configuracion_act.freq;
     ui->grafico->xAxis->setRange(0,limx);
@@ -258,6 +279,11 @@ void MainWindow::leer_valores(int sel)
         break;
     }
     case 2: {
+        if(opcdivx->isVisible() == true) {
+            limx=(float)((opcdivx->leer_valor(0))*5);
+
+            actualizar();
+        }
         break;
     }
     case 10: {
@@ -265,7 +291,10 @@ void MainWindow::leer_valores(int sel)
             configuracion_act.onda=sOndas->tipo_onda;
 
             actualizar();
+
+            sOndas->hide();
         }
+        break;
     }
     }
 }
@@ -425,4 +454,15 @@ void MainWindow::on_MainWindow_destroyed()
 void MainWindow::mouseReleaseEvent(QMouseEvent *event)
 {
     enfocar();
+}
+
+void MainWindow::on_pBdivX_clicked()
+{
+    if(opcdivx->isVisible() == false) {
+        opcdivx->show();
+        opcdivx->cargar_valor((int)(limx/5));
+    }
+    else {
+        opcdivx->hide();
+    }
 }

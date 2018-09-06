@@ -21,8 +21,8 @@ QT_BEGIN_MOC_NAMESPACE
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 struct qt_meta_stringdata_MainWindow_t {
-    QByteArrayData data[3];
-    char stringdata0[29];
+    QByteArrayData data[13];
+    char stringdata0[168];
 };
 #define QT_MOC_LITERAL(idx, ofs, len) \
     Q_STATIC_BYTE_ARRAY_DATA_HEADER_INITIALIZER_WITH_OFFSET(len, \
@@ -33,10 +33,24 @@ static const qt_meta_stringdata_MainWindow_t qt_meta_stringdata_MainWindow = {
     {
 QT_MOC_LITERAL(0, 0, 10), // "MainWindow"
 QT_MOC_LITERAL(1, 11, 16), // "on_pBVpp_clicked"
-QT_MOC_LITERAL(2, 28, 0) // ""
+QT_MOC_LITERAL(2, 28, 0), // ""
+QT_MOC_LITERAL(3, 29, 17), // "on_pBfreq_clicked"
+QT_MOC_LITERAL(4, 47, 16), // "on_pBond_clicked"
+QT_MOC_LITERAL(5, 64, 23), // "on_MainWindow_destroyed"
+QT_MOC_LITERAL(6, 88, 17), // "mouseReleaseEvent"
+QT_MOC_LITERAL(7, 106, 12), // "QMouseEvent*"
+QT_MOC_LITERAL(8, 119, 5), // "event"
+QT_MOC_LITERAL(9, 125, 17), // "on_pBdivX_clicked"
+QT_MOC_LITERAL(10, 143, 12), // "leer_valores"
+QT_MOC_LITERAL(11, 156, 3), // "sel"
+QT_MOC_LITERAL(12, 160, 7) // "enfocar"
 
     },
-    "MainWindow\0on_pBVpp_clicked\0"
+    "MainWindow\0on_pBVpp_clicked\0\0"
+    "on_pBfreq_clicked\0on_pBond_clicked\0"
+    "on_MainWindow_destroyed\0mouseReleaseEvent\0"
+    "QMouseEvent*\0event\0on_pBdivX_clicked\0"
+    "leer_valores\0sel\0enfocar"
 };
 #undef QT_MOC_LITERAL
 
@@ -46,7 +60,7 @@ static const uint qt_meta_data_MainWindow[] = {
        7,       // revision
        0,       // classname
        0,    0, // classinfo
-       1,   14, // methods
+       8,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -54,9 +68,23 @@ static const uint qt_meta_data_MainWindow[] = {
        0,       // signalCount
 
  // slots: name, argc, parameters, tag, flags
-       1,    0,   19,    2, 0x08 /* Private */,
+       1,    0,   54,    2, 0x08 /* Private */,
+       3,    0,   55,    2, 0x08 /* Private */,
+       4,    0,   56,    2, 0x08 /* Private */,
+       5,    0,   57,    2, 0x08 /* Private */,
+       6,    1,   58,    2, 0x08 /* Private */,
+       9,    0,   61,    2, 0x08 /* Private */,
+      10,    1,   62,    2, 0x0a /* Public */,
+      12,    0,   65,    2, 0x0a /* Public */,
 
  // slots: parameters
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void,
+    QMetaType::Void, 0x80000000 | 7,    8,
+    QMetaType::Void,
+    QMetaType::Void, QMetaType::Int,   11,
     QMetaType::Void,
 
        0        // eod
@@ -69,10 +97,16 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         Q_UNUSED(_t)
         switch (_id) {
         case 0: _t->on_pBVpp_clicked(); break;
+        case 1: _t->on_pBfreq_clicked(); break;
+        case 2: _t->on_pBond_clicked(); break;
+        case 3: _t->on_MainWindow_destroyed(); break;
+        case 4: _t->mouseReleaseEvent((*reinterpret_cast< QMouseEvent*(*)>(_a[1]))); break;
+        case 5: _t->on_pBdivX_clicked(); break;
+        case 6: _t->leer_valores((*reinterpret_cast< int(*)>(_a[1]))); break;
+        case 7: _t->enfocar(); break;
         default: ;
         }
     }
-    Q_UNUSED(_a);
 }
 
 QT_INIT_METAOBJECT const QMetaObject MainWindow::staticMetaObject = {
@@ -100,13 +134,13 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 1)
+        if (_id < 8)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 1;
+        _id -= 8;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 1)
+        if (_id < 8)
             *reinterpret_cast<int*>(_a[0]) = -1;
-        _id -= 1;
+        _id -= 8;
     }
     return _id;
 }

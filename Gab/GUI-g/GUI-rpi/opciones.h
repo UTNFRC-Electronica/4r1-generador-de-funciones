@@ -32,6 +32,10 @@ private slots:
 
     void on_PBFB_clicked();
 
+    void on_pBCS_clicked();
+
+    void on_PBCB_clicked();
+
 signals:
     void valor_cambiado (int mact);
 

@@ -12,6 +12,11 @@ opciones::opciones(QWidget *parent) :
     ui->pBFS->setVisible(false);
     ui->PBFB->setVisible(false);
     ui->lEMF->setVisible(false);
+    ui->pBCS->setVisible(false);
+    ui->PBCB->setVisible(false);
+    ui->lEC->setVisible(false);
+    ui->lEC2->setVisible(false);
+    ui->lg1->setVisible(false);
 }
 
 void opciones::inic(int opc)
@@ -31,20 +36,26 @@ void opciones::inic(int opc)
     }
     case 1: {
         ui->lbSl1->setText("Freq");
-        ui->Sl1->setRange(0,999);
         ui->lbSl2->setVisible(false);
         ui->Sl2->setVisible(false);
         ui->pushButton->setVisible(false);
         ui->pBFS->setVisible(true);
         ui->PBFB->setVisible(true);
         ui->lEMF->setVisible(true);
+        ui->pBCS->setVisible(true);
+        ui->PBCB->setVisible(true);
+        ui->lEC->setVisible(true);
+        ui->lEC2->setVisible(true);
+        ui->lg1->setVisible(true);
         setFixedWidth(100);
         break;
     }
     case 2: {
         ui->lbSl1->setText("tmax");
+        ui->Sl1->setRange(1,199);
         ui->lbSl2->setVisible(false);
         ui->Sl2->setVisible(false);
+        ui->pushButton->setVisible(false);
         setFixedWidth(80);
         break;
     }
@@ -104,9 +115,63 @@ void opciones::cargar_valor(int avalor1, int avalor2)
 
 void opciones::cargar_valor(int avalor1, char esc)
 {
+    int mult=1;
+
     valor1=avalor1;
 
-    ui->Sl1->setValue(valor1);
+    if(valor1<100){
+        ui->Sl1->setRange(1,99);
+        ui->Sl1->setValue(valor1);
+        mult=1;
+    }
+    else if (valor1<200) {
+        ui->Sl1->setRange(0,199);
+        ui->Sl1->setValue(valor1);
+        mult=2;
+    }
+    else if (valor1<300) {
+        ui->Sl1->setRange(0,299);
+        ui->Sl1->setValue(valor1);
+        mult=3;
+    }
+    else if (valor1<400) {
+        ui->Sl1->setRange(0,399);
+        ui->Sl1->setValue(valor1);
+        mult=4;
+    }
+    else if (valor1<500) {
+        ui->Sl1->setRange(0,499);
+        ui->Sl1->setValue(valor1);
+        mult=5;
+    }
+    else if (valor1<600) {
+        ui->Sl1->setRange(0,599);
+        ui->Sl1->setValue(valor1);
+        mult=6;
+    }
+    else if (valor1<700) {
+        ui->Sl1->setRange(0,699);
+        ui->Sl1->setValue(valor1);
+        mult=7;
+    }
+    else if (valor1<800) {
+        ui->Sl1->setRange(0,799);
+        ui->Sl1->setValue(valor1);
+        mult=8;
+    }
+    else if (valor1<900) {
+        ui->Sl1->setRange(0,899);
+        ui->Sl1->setValue(valor1);
+        mult=9;
+    }
+    else if (valor1<1000) {
+        ui->Sl1->setRange(0,999);
+        ui->Sl1->setValue(valor1);
+        mult=10;
+    }
+
+    ui->lEC->setText(QString::number(100*(mult-1)));
+    ui->lEC2->setText(QString::number(100*(mult)));
 
     switch (esc) {
     case 'H': {
@@ -190,4 +255,66 @@ void opciones::on_PBFB_clicked()
     }
 
     emit valor_cambiado(mod_act);
+}
+
+void opciones::on_pBCS_clicked()
+{
+    int mult=1;
+
+    if(ui->Sl1->value() < 100)
+        mult=2;
+    else if (ui->Sl1->value() < 200)
+        mult=3;
+    else if (ui->Sl1->value() < 300)
+        mult=4;
+    else if (ui->Sl1->value() < 400)
+        mult=5;
+    else if (ui->Sl1->value() < 500)
+        mult=6;
+    else if (ui->Sl1->value() < 600)
+        mult=7;
+    else if (ui->Sl1->value() < 700)
+        mult=8;
+    else if (ui->Sl1->value() < 800)
+        mult=9;
+    else if (ui->Sl1->value() < 900)
+        mult=10;
+
+    ui->lEC->setText(QString::number(100*(mult-1)));
+    ui->lEC2->setText(QString::number(100*(mult)));
+    ui->Sl1->setRange(100*(mult-1),100*mult-1);
+    ui->Sl1->setValue(100*(mult-1));
+}
+
+void opciones::on_PBCB_clicked()
+{
+    int mult=1;
+
+    if (ui->Sl1->value() < 200)
+        mult=1;
+    else if (ui->Sl1->value() < 300)
+        mult=2;
+    else if (ui->Sl1->value() < 400)
+        mult=3;
+    else if (ui->Sl1->value() < 500)
+        mult=4;
+    else if (ui->Sl1->value() < 600)
+        mult=5;
+    else if (ui->Sl1->value() < 700)
+        mult=6;
+    else if (ui->Sl1->value() < 800)
+        mult=7;
+    else if (ui->Sl1->value() < 900)
+        mult=8;
+    else if (ui->Sl1->value() < 1000)
+        mult=8;
+
+    ui->lEC->setText(QString::number(100*(mult-1)));
+    ui->lEC2->setText(QString::number(100*(mult)));
+    if(mult==1)
+        ui->Sl1->setRange(100*(mult-1)+1,100*mult-1);
+    else
+        ui->Sl1->setRange(100*(mult-1),100*mult-1);
+
+    ui->Sl1->setValue(100*mult-1);
 }

@@ -66,6 +66,8 @@ private slots:
 
     void mouseReleaseEvent(QMouseEvent *event);
 
+    void on_pBdivX_clicked();
+
 public slots:
     void leer_valores(int sel);
     void enfocar(void);

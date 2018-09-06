@@ -16,7 +16,6 @@
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QPushButton>
-#include <QtWidgets/QScrollBar>
 #include <QtWidgets/QWidget>
 #include "qcustomplot.h"
 
@@ -39,24 +38,29 @@ public:
     QPushButton *pBdivY;
     QPushButton *pBopc;
     QCustomPlot *grafico;
-    QScrollBar *verticalScrollBar;
     QLabel *label;
     QLabel *label_2;
+    QLabel *label_3;
 
     void setupUi(QMainWindow *MainWindow)
     {
         if (MainWindow->objectName().isEmpty())
             MainWindow->setObjectName(QStringLiteral("MainWindow"));
         MainWindow->resize(600, 480);
-        QSizePolicy sizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+        QSizePolicy sizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
         sizePolicy.setHorizontalStretch(0);
         sizePolicy.setVerticalStretch(0);
         sizePolicy.setHeightForWidth(MainWindow->sizePolicy().hasHeightForWidth());
         MainWindow->setSizePolicy(sizePolicy);
+        MainWindow->setMinimumSize(QSize(600, 480));
+        MainWindow->setMaximumSize(QSize(609, 480));
+        MainWindow->setMouseTracking(true);
         MainWindow->setToolTipDuration(-1);
         MainWindow->setStyleSheet(QStringLiteral("background-color: black"));
         centralWidget = new QWidget(MainWindow);
         centralWidget->setObjectName(QStringLiteral("centralWidget"));
+        centralWidget->setAutoFillBackground(false);
+        centralWidget->setStyleSheet(QStringLiteral("background: black"));
         line = new QFrame(centralWidget);
         line->setObjectName(QStringLiteral("line"));
         line->setGeometry(QRect(0, 431, 600, 4));
@@ -253,32 +257,24 @@ public:
         grafico = new QCustomPlot(centralWidget);
         grafico->setObjectName(QStringLiteral("grafico"));
         grafico->setGeometry(QRect(1, 1, 598, 430));
-        verticalScrollBar = new QScrollBar(grafico);
-        verticalScrollBar->setObjectName(QStringLiteral("verticalScrollBar"));
-        verticalScrollBar->setGeometry(QRect(90, 230, 16, 160));
-        QPalette palette5;
-        QBrush brush4(QColor(52, 101, 164, 255));
-        brush4.setStyle(Qt::SolidPattern);
-        palette5.setBrush(QPalette::Active, QPalette::Button, brush4);
-        palette5.setBrush(QPalette::Active, QPalette::Base, brush);
-        palette5.setBrush(QPalette::Active, QPalette::Window, brush);
-        palette5.setBrush(QPalette::Inactive, QPalette::Button, brush4);
-        palette5.setBrush(QPalette::Inactive, QPalette::Base, brush);
-        palette5.setBrush(QPalette::Inactive, QPalette::Window, brush);
-        palette5.setBrush(QPalette::Disabled, QPalette::Button, brush4);
-        palette5.setBrush(QPalette::Disabled, QPalette::Base, brush);
-        palette5.setBrush(QPalette::Disabled, QPalette::Window, brush);
-        verticalScrollBar->setPalette(palette5);
-        verticalScrollBar->setOrientation(Qt::Vertical);
+        grafico->setFocusPolicy(Qt::NoFocus);
+        grafico->setAutoFillBackground(false);
+        grafico->setStyleSheet(QStringLiteral(""));
         label = new QLabel(centralWidget);
         label->setObjectName(QStringLiteral("label"));
         label->setGeometry(QRect(-2, 434, 611, 46));
         label->setAutoFillBackground(false);
-        label->setStyleSheet(QStringLiteral("background: rgb(40,40,40)"));
+        label->setStyleSheet(QStringLiteral("background: rgb(70,0,0)"));
         label_2 = new QLabel(centralWidget);
         label_2->setObjectName(QStringLiteral("label_2"));
-        label_2->setGeometry(QRect(241, 433, 106, 46));
+        label_2->setGeometry(QRect(241, 433, 106, 51));
+        label_3 = new QLabel(centralWidget);
+        label_3->setObjectName(QStringLiteral("label_3"));
+        label_3->setGeometry(QRect(0, 0, 600, 480));
+        label_3->setAutoFillBackground(false);
+        label_3->setStyleSheet(QStringLiteral("background: black"));
         MainWindow->setCentralWidget(centralWidget);
+        label_3->raise();
         label->raise();
         label_2->raise();
         line->raise();
@@ -302,7 +298,7 @@ public:
 
     void retranslateUi(QMainWindow *MainWindow)
     {
-        MainWindow->setWindowTitle(QApplication::translate("MainWindow", "MainWindow", nullptr));
+        MainWindow->setWindowTitle(QApplication::translate("MainWindow", "Generador", nullptr));
         pBVpp->setText(QApplication::translate("MainWindow", "Vpp = \n"
 "Offset = ", nullptr));
         pBfreq->setText(QApplication::translate("MainWindow", "Freq = ", nullptr));
@@ -311,7 +307,8 @@ public:
         pBdivY->setText(QApplication::translate("MainWindow", "5 V/div", nullptr));
         pBopc->setText(QString());
         label->setText(QString());
-        label_2->setText(QApplication::translate("MainWindow", "TextLabel", nullptr));
+        label_2->setText(QString());
+        label_3->setText(QString());
     } // retranslateUi
 
 };

@@ -115,63 +115,57 @@ void opciones::cargar_valor(int avalor1, int avalor2)
 
 void opciones::cargar_valor(int avalor1, char esc)
 {
-    int mult=1;
+    int mult=1,valortemp;
 
     valor1=avalor1;
+    valortemp=valor1;
 
     if(valor1<100){
         ui->Sl1->setRange(1,99);
-        ui->Sl1->setValue(valor1);
         mult=1;
     }
     else if (valor1<200) {
-        ui->Sl1->setRange(0,199);
-        ui->Sl1->setValue(valor1);
+        ui->Sl1->setRange(100,199);
         mult=2;
     }
     else if (valor1<300) {
-        ui->Sl1->setRange(0,299);
-        ui->Sl1->setValue(valor1);
+        ui->Sl1->setRange(200,299);
         mult=3;
     }
     else if (valor1<400) {
-        ui->Sl1->setRange(0,399);
-        ui->Sl1->setValue(valor1);
+        ui->Sl1->setRange(300,399);
         mult=4;
     }
     else if (valor1<500) {
-        ui->Sl1->setRange(0,499);
-        ui->Sl1->setValue(valor1);
+        ui->Sl1->setRange(400,499);
         mult=5;
     }
     else if (valor1<600) {
-        ui->Sl1->setRange(0,599);
-        ui->Sl1->setValue(valor1);
+        ui->Sl1->setRange(500,599);
         mult=6;
     }
     else if (valor1<700) {
-        ui->Sl1->setRange(0,699);
-        ui->Sl1->setValue(valor1);
+        ui->Sl1->setRange(600,699);
         mult=7;
     }
     else if (valor1<800) {
-        ui->Sl1->setRange(0,799);
-        ui->Sl1->setValue(valor1);
+        ui->Sl1->setRange(700,799);
         mult=8;
     }
     else if (valor1<900) {
-        ui->Sl1->setRange(0,899);
-        ui->Sl1->setValue(valor1);
+        ui->Sl1->setRange(800,899);
         mult=9;
     }
     else if (valor1<1000) {
-        ui->Sl1->setRange(0,999);
-        ui->Sl1->setValue(valor1);
+        ui->Sl1->setRange(900,999);
         mult=10;
     }
 
     ui->lEC->setText(QString::number(100*(mult-1)));
     ui->lEC2->setText(QString::number(100*(mult)));
+
+    ui->Sl1->setValue(valortemp);
+
 
     switch (esc) {
     case 'H': {

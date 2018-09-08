@@ -70,7 +70,8 @@ MainWindow::MainWindow(QWidget *parent) :
     configuracion_act=configuracion_act.leer_mem();
     acomodar_limx();
     acomodar_limy();
-    actualizar();
+    if(configuracion_act.onda != 3)
+        actualizar();
 
 //    ui->grafico->xAxis->setRange(0,20);
 //    ui->grafico->yAxis->setRange(-1.3,1.3);
@@ -127,34 +128,31 @@ void MainWindow::actualizar()
 
     qtemp2.clear();
 
-    if(((int)limx)%20 == 0)
-        qtemp2+=QString::number(limx/4);
-    else
-        qtemp2+=QString::number(limx/5);
+    qtemp2+=QString::number(limx);
 
     switch (c2) {
     case 3: {
         ui->grafico->xAxis->setLabel("[ms]");
         qtemp+=" Hz";
-        qtemp2+=" ms/div";
+        qtemp2+=" ms";
         break;
     }
     case 6: {
         ui->grafico->xAxis->setLabel("[µs]");
         qtemp+=" KHz";
-        qtemp2+=" µs/div";
+        qtemp2+=" µs";
         break;
     }
     case 9: {
         ui->grafico->xAxis->setLabel("[ns]");
         qtemp+=" MHz";
-        qtemp2+=" ns/div";
+        qtemp2+=" ns";
         break;
     }
     case 12: {
         ui->grafico->xAxis->setLabel("[ps]");
         qtemp+=" GHz";
-        qtemp2+=" ps/div";
+        qtemp2+=" ps";
         break;
     }
     }

@@ -23,6 +23,8 @@ private slots:
 
     void on_pBond_2_clicked();
 
+    void on_pBond_5_clicked();
+
 signals:
     void valor_cambiado (int sal);
 

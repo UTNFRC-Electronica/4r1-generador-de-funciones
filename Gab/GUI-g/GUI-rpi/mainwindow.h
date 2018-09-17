@@ -53,6 +53,7 @@ public:
     void actualizar(void);
     void acomodar_limx(void);
     void acomodar_limy(void);
+    void mod_arb(bool estado);
     //void normalizar_conf(config* c_norm);
 
 private slots:

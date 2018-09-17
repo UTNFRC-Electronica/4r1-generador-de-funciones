@@ -35,3 +35,10 @@ void selOndas::on_pBond_2_clicked()
 
     emit valor_cambiado(10);
 }
+
+void selOndas::on_pBond_5_clicked()
+{
+    tipo_onda=3;
+
+    emit valor_cambiado(10);
+}

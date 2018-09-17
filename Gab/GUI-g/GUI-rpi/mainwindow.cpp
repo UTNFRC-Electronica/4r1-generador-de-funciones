@@ -70,8 +70,19 @@ MainWindow::MainWindow(QWidget *parent) :
     configuracion_act=configuracion_act.leer_mem();
     acomodar_limx();
     acomodar_limy();
-    if(configuracion_act.onda != 3)
+    if(configuracion_act.onda != 3) {
+        mod_arb(false);
         actualizar();
+        ui->pBVpp->setEnabled(true);
+        opcVppOffset->setEnabled(true);
+    }
+    else {
+        mod_arb(true);
+        actualizar();
+        ui->pBVpp->setEnabled(false);
+        opcVppOffset->setEnabled(false);
+    }
+
 
 //    ui->grafico->xAxis->setRange(0,20);
 //    ui->grafico->yAxis->setRange(-1.3,1.3);
@@ -199,7 +210,12 @@ void MainWindow::actualizar()
         ui->grafico->yAxis->setRange(-lim_sup2,lim_sup2);
 
         qtemp.clear();
-        qtemp+=QString::number(lim_sup2/5);
+
+        if(lim_sup2==15)
+            qtemp+=QString::number((lim_sup2/6));
+        else
+            qtemp+=QString::number((lim_sup2/5));
+
         qtemp+=" V/div";
         ui->pBdivY->setText(qtemp);
 
@@ -224,7 +240,12 @@ void MainWindow::actualizar()
         ui->grafico->yAxis->setRange(-lim_sup2,lim_sup2);
 
         qtemp.clear();
-        qtemp+=QString::number(lim_sup2/5);
+
+        if(lim_sup2==15)
+            qtemp+=QString::number((lim_sup2/6));
+        else
+            qtemp+=QString::number((lim_sup2/5));
+
         qtemp+=" V/div";
         ui->pBdivY->setText(qtemp);
 
@@ -247,6 +268,9 @@ void MainWindow::actualizar()
 
         ui->grafico->graph(0)->setData(x,y);
         break;
+    }
+    case 3: {
+
     }
     }
 
@@ -288,7 +312,18 @@ void MainWindow::leer_valores(int sel)
         if(sOndas->isVisible() == true) {
             configuracion_act.onda=sOndas->tipo_onda;
 
-            actualizar();
+            if(configuracion_act.onda!=3) {
+                mod_arb(false);
+                actualizar();
+                opcVppOffset->setEnabled(true);
+                ui->pBVpp->setEnabled(true);
+            }
+            else {
+                mod_arb(true);
+                actualizar();
+                opcVppOffset->setEnabled(false);
+                ui->pBVpp->setEnabled(false);
+            }
 
             sOndas->hide();
         }
@@ -327,6 +362,13 @@ void MainWindow::acomodar_limy()
             limy = i*5;
             break;
             }
+    }
+}
+
+void MainWindow::mod_arb(bool estado)
+{
+    if(estado == true) {
+
     }
 }
 
@@ -381,9 +423,8 @@ void str_config::escribir_mem(str_config *actual)
 
     if(actual->onda==3) {
         for(int i=0;i<actual->valores_arb.size();i++) {
-            out<<actual->valores_arb[i];
+            out<<actual->valores_arb[i]<<endl;
         }
-        out<<endl;
     }
 
     arch_conf.close();

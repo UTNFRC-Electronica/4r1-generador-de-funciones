@@ -1,0 +1,104 @@
+// mainwindow.h (cabeceras)
+public:
+	void mousePress(QMouseEvent* evento);
+	void mover_graph(int estado,QMouseEvent* conecm);
+	void mousMove(QMouseEvent* conecs);
+	void mousRelease(QMouseEvent* conecs);
+
+	int act_estado;
+
+signals:
+	void llamar_act(int estado, QMouseEvent* conec);
+
+// mainwindow.cpp
+//TODO PARA ARB (if onda==3)
+
+act_estado=0;
+ui->customPlot->setInteractions(QCP::iSelectPlottables | QCP::iSelectItems | QCP::iMultiSelect);
+
+ui->customPlot->graph(0)->setSelectable(QCP::stSingleData);
+
+connect(ui->customPlot, SIGNAL(mousePress(QMouseEvent*)), this, SLOT(mousePress(QMouseEvent*)));
+connect(ui->customPlot, SIGNAL(mouseMove(QMouseEvent*)),this, SLOT(mousMove(QMouseEvent*)));
+  connect(ui->customPlot, SIGNAL(mouseRelease(QMouseEvent*)),this, SLOT(mousRelease(QMouseEvent*)));
+  connect(this, SIGNAL(llamar_act(int,QMouseEvent*)),this, SLOT(mover_graph(int,QMouseEvent*)));
+
+void MainWindow::mousePress(QMouseEvent* evento)
+{
+
+  emit llamar_act(1,evento);
+}
+
+void MainWindow::mover_graph(int estado,QMouseEvent* evento)
+{ //estado , 0: nada, 1: click, 2:moviendo con click, 3:solto
+
+    if(estado==1) {
+        if(act_estado==0) {
+            act_estado=1;
+            double xg=0,yg=0,xgc;
+            QVector<double> xv,yv;
+
+            ui->customPlot->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
+
+            for(xgc=0;xgc<xg-1;xgc++);
+
+            xv.clear();
+            yv.clear();
+
+            for(int i=0;i<50;i++) {
+              xv<<ui->customPlot->graph(0)->data()->at(i)->key;
+              yv<<ui->customPlot->graph(0)->data()->at(i)->value;
+            }
+
+            yv[xgc]=yg;
+
+            //ui->customPlot->graph(0)->addData(xgc,yg);
+            ui->customPlot->graph(0)->setData(xv,yv);
+            ui->customPlot->replot();
+        }
+    }
+
+    if(estado==2) {
+        if(act_estado==1 || act_estado==2) {
+            act_estado=2;
+            double xg=0,yg=0,xgc;
+            QVector<double> xv,yv;
+
+            ui->customPlot->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
+
+            for(xgc=0;xgc<xg-1;xgc++);
+
+            xv.clear();
+            yv.clear();
+
+            for(int i=0;i<50;i++) {
+              xv<<ui->customPlot->graph(0)->data()->at(i)->key;
+              yv<<ui->customPlot->graph(0)->data()->at(i)->value;
+            }
+
+            yv[xgc]=yg;
+
+            //ui->customPlot->graph(0)->addData(xgc,yg);
+            ui->customPlot->graph(0)->setData(xv,yv);
+            ui->customPlot->replot();
+        }
+    }
+
+    if(estado==3) {
+        if(act_estado==1 || act_estado==2) {
+            act_estado=0;
+        }
+    }
+
+}
+
+void MainWindow::mousMove(QMouseEvent* conecs)
+{
+    emit llamar_act(2,conecs);
+}
+
+void MainWindow::mousRelease(QMouseEvent* conecs)
+{
+    emit llamar_act(3,conecs);
+}
+

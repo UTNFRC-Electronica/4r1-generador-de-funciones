@@ -80,6 +80,8 @@ private slots:
     void mousMove(QMouseEvent* conecs);
     void mousRelease(QMouseEvent* conecs);
 
+    void on_pBopc_clicked();
+
 public slots:
     void leer_valores(int sel);
     void enfocar(void);

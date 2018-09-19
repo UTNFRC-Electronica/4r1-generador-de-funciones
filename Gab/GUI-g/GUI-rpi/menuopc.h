@@ -21,6 +21,9 @@ private:
 signals:
     void enviar_valores(void);
     void restablecer_arb(void);
+private slots:
+    void on_pBAct_clicked();
+    void on_pBRest_clicked();
 };
 
 #endif // MENUOPC_H

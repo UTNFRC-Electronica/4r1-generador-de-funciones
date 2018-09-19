@@ -34,6 +34,8 @@ MainWindow::MainWindow(QWidget *parent) :
     connect(ui->grafico, SIGNAL(mouseMove(QMouseEvent*)),this, SLOT(mousMove(QMouseEvent*)));
     connect(ui->grafico, SIGNAL(mouseRelease(QMouseEvent*)),this, SLOT(mousRelease(QMouseEvent*)));
     connect(this, SIGNAL(llamar_act(int,QMouseEvent*)),this, SLOT(mover_graph(int,QMouseEvent*)));
+    connect(mOpc,SIGNAL(enviar_valores()),this,SLOT(tyv_valores()));
+    connect(mOpc,SIGNAL(restablecer_arb()),this,SLOT(restablecer_arb()));
 
     opcVppOffset->inic(0);
     opcVppOffset->move(0,130);
@@ -44,6 +46,7 @@ MainWindow::MainWindow(QWidget *parent) :
     opcdivy->inic(3);
     opcdivy->move(161,130);
     sOndas->move(241,70);
+
 
     ui->grafico->xAxis->setBasePen(QPen(Qt::blue,1));
     ui->grafico->yAxis->setBasePen(QPen(Qt::blue,1));
@@ -282,6 +285,8 @@ void MainWindow::actualizar()
 
         ui->grafico->yAxis->setRange(-limy,limy);
 
+        qtemp.clear();
+
         if(lim_sup2==15)
             qtemp+=QString::number((lim_sup2/6));
         else
@@ -305,6 +310,8 @@ void MainWindow::actualizar()
 
         ui->grafico->graph(0)->setData(configuracion_act.valores_arb_x,configuracion_act.valores_arb);
         ui->grafico->graph(0)->addData(xv,yv);
+
+        break;
     }
     }
 
@@ -383,6 +390,14 @@ void MainWindow::tyv_valores()
     case 0: {
 
     }
+    }
+}
+
+void MainWindow::restablecer_arb()
+{
+    if(configuracion_act.onda==3) {
+        mod_arb(true);
+        actualizar();
     }
 }
 
@@ -625,4 +640,13 @@ void MainWindow::mover_graph(int estado,QMouseEvent* evento)
             act_estado=0;
         }
     }
+}
+
+void MainWindow::on_pBopc_clicked()
+{
+    if(mOpc->isVisible() == false)
+        mOpc->show();
+    else
+        mOpc->hide();
+
 }

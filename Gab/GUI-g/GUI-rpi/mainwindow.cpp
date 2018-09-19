@@ -301,15 +301,15 @@ void MainWindow::actualizar()
             configuracion_act.valores_arb_x<<j*(lim_tiempo/c_muestras_arb);
         }
 
-        for(int i=1;limx>lim_tiempo*i;i++) {
+        for(int i=0;limx>=lim_tiempo*i;i++) {
             for(int j=0;j<configuracion_act.valores_arb_x.size();j++) {
                 xv<<configuracion_act.valores_arb_x[j]+lim_tiempo*i;
                 yv<<configuracion_act.valores_arb[j];
             }
         }
 
-        ui->grafico->graph(0)->setData(configuracion_act.valores_arb_x,configuracion_act.valores_arb);
-        ui->grafico->graph(0)->addData(xv,yv);
+        //ui->grafico->graph(0)->setData(configuracion_act.valores_arb_x,configuracion_act.valores_arb);
+        ui->grafico->graph(0)->setData(xv,yv);
 
         break;
     }

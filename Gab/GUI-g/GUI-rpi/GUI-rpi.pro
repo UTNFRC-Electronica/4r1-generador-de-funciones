@@ -28,18 +28,21 @@ SOURCES += \
         mainwindow.cpp \
         qcustomplot.cpp \
     opciones.cpp \
-    selondas.cpp
+    selondas.cpp \
+    menuopc.cpp
 
 HEADERS += \
         mainwindow.h \
         qcustomplot.h \
     opciones.h \
-    selondas.h
+    selondas.h \
+    menuopc.h
 
 FORMS += \
         mainwindow.ui \
     opciones.ui \
-    selondas.ui
+    selondas.ui \
+    menuopc.ui
 
 RESOURCES += \
         Resources.qrc

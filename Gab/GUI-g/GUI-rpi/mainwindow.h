@@ -2,11 +2,14 @@
 #define MAINWINDOW_H
 #define PI 3.14159265
 #define c_muestras 1000
+#define c_muestras_arb 80
+#define c_muestras_enviar 300
 
 #include <QMainWindow>
 #include <QMouseEvent>
 #include "opciones.h"
 #include "selondas.h"
+#include "menuopc.h"
 
 typedef struct str_config {
     float vpp;
@@ -15,6 +18,7 @@ typedef struct str_config {
     int freq_mult;
     int onda; //0=seno,1=cuadrada,2=triangular,3=arbitraria
     QVector<double> valores_arb;
+    QVector<double> valores_arb_x;
 
     str_config(float def_vpp=0,float def_offset=0,float def_freq=0,int def_freq_mult=0,int def_onda=0) {
         vpp=def_vpp;
@@ -40,13 +44,16 @@ public:
     explicit MainWindow(QWidget *parent = 0);
     ~MainWindow();
     config configuracion_act;
+    int act_estado;
     float limx;
     float limy;
+    float lim_tiempo;
     opciones *opcVppOffset;
     opciones *opcFreq;
     opciones *opcdivx;
     opciones *opcdivy;
     selOndas *sOndas;
+    menuOpc *mOpc;
 
 
     //double c_muestras;
@@ -68,13 +75,22 @@ private slots:
     void mouseReleaseEvent(QMouseEvent *event);
 
     void on_pBdivX_clicked();
+    void mousePress(QMouseEvent* evento);
+    void mover_graph(int estado,QMouseEvent* conecm);
+    void mousMove(QMouseEvent* conecs);
+    void mousRelease(QMouseEvent* conecs);
 
 public slots:
     void leer_valores(int sel);
     void enfocar(void);
+    void tyv_valores(void);
+    void restablecer_arb(void);
 
 private:
     Ui::MainWindow *ui;
+
+signals:
+    void llamar_act(int estado, QMouseEvent* conec);
 };
 
 #endif // MAINWINDOW_H

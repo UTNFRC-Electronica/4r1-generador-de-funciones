@@ -5,7 +5,7 @@ MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::MainWindow)
 {
-    ui->setupUi(this);
+    ui->setupUi(this);    
     move(0,0);
 
     opcVppOffset=new opciones(this);
@@ -13,12 +13,16 @@ MainWindow::MainWindow(QWidget *parent) :
     opcdivx=new opciones(this);
     opcdivy=new opciones(this);
     sOndas=new selOndas(this);
+    mOpc=new menuOpc(this);
 
     opcVppOffset->hide();
     opcFreq->hide();
     opcdivx->hide();
     opcdivy->hide();
     sOndas->hide();
+    mOpc->hide();
+
+    act_estado=0;
 
     connect(opcVppOffset,SIGNAL(valor_cambiado(int)),this,SLOT(leer_valores(int)));
     connect(opcFreq,SIGNAL(valor_cambiado(int)),this,SLOT(leer_valores(int)));
@@ -26,6 +30,10 @@ MainWindow::MainWindow(QWidget *parent) :
     connect(opcdivy,SIGNAL(valor_cambiado(int)),this,SLOT(leer_valores(int)));
     connect(sOndas,SIGNAL(valor_cambiado(int)), this, SLOT(leer_valores(int)));
     //connect(this,SIGNAL(mouseReleaseEvent()),this,SLOT(enfocar()));
+    connect(ui->grafico, SIGNAL(mousePress(QMouseEvent*)), this, SLOT(mousePress(QMouseEvent*)));
+    connect(ui->grafico, SIGNAL(mouseMove(QMouseEvent*)),this, SLOT(mousMove(QMouseEvent*)));
+    connect(ui->grafico, SIGNAL(mouseRelease(QMouseEvent*)),this, SLOT(mousRelease(QMouseEvent*)));
+    connect(this, SIGNAL(llamar_act(int,QMouseEvent*)),this, SLOT(mover_graph(int,QMouseEvent*)));
 
     opcVppOffset->inic(0);
     opcVppOffset->move(0,130);
@@ -83,7 +91,6 @@ MainWindow::MainWindow(QWidget *parent) :
         opcVppOffset->setEnabled(false);
     }
 
-
 //    ui->grafico->xAxis->setRange(0,20);
 //    ui->grafico->yAxis->setRange(-1.3,1.3);
 //    ui->grafico->addGraph();
@@ -130,6 +137,7 @@ void MainWindow::actualizar()
     }
 
     lim_sup1=1000/configuracion_act.freq;
+    lim_tiempo=lim_sup1;
     ui->grafico->xAxis->setRange(0,limx);
     c2=configuracion_act.freq_mult+3;
 
@@ -270,7 +278,33 @@ void MainWindow::actualizar()
         break;
     }
     case 3: {
+        QVector<double> xv,yv;
 
+        ui->grafico->yAxis->setRange(-limy,limy);
+
+        if(lim_sup2==15)
+            qtemp+=QString::number((lim_sup2/6));
+        else
+            qtemp+=QString::number((lim_sup2/5));
+
+        qtemp+=" V/div";
+        ui->pBdivY->setText(qtemp);
+
+        configuracion_act.valores_arb_x.clear();
+
+        for(int j=0;j<c_muestras_arb+1;j++) {
+            configuracion_act.valores_arb_x<<j*(lim_tiempo/c_muestras_arb);
+        }
+
+        for(int i=1;limx>lim_tiempo*i;i++) {
+            for(int j=0;j<configuracion_act.valores_arb_x.size();j++) {
+                xv<<configuracion_act.valores_arb_x[j]+lim_tiempo*i;
+                yv<<configuracion_act.valores_arb[j];
+            }
+        }
+
+        ui->grafico->graph(0)->setData(configuracion_act.valores_arb_x,configuracion_act.valores_arb);
+        ui->grafico->graph(0)->addData(xv,yv);
     }
     }
 
@@ -341,9 +375,21 @@ void MainWindow::enfocar()
     sOndas->activateWindow();
 }
 
+void MainWindow::tyv_valores()
+{
+    QVector<double> xe,ye;
+
+    switch (configuracion_act.onda) {
+    case 0: {
+
+    }
+    }
+}
+
 void MainWindow::acomodar_limx()
 {
     limx=1000/(configuracion_act.freq);
+    lim_tiempo=limx;
 
     for(int i=0;i*5<1000;i++) {
         if(limx <= i*5) {
@@ -368,7 +414,20 @@ void MainWindow::acomodar_limy()
 void MainWindow::mod_arb(bool estado)
 {
     if(estado == true) {
+        ui->grafico->setInteractions(QCP::iSelectItems | QCP::iMultiSelect);
 
+        configuracion_act.valores_arb.clear();
+        configuracion_act.valores_arb_x.clear();
+
+        for(int j=0;j<c_muestras_arb+1;j++) {
+            configuracion_act.valores_arb_x<<j*(lim_tiempo/c_muestras_arb);
+            configuracion_act.valores_arb<<0;
+        }
+
+        configuracion_act.escribir_mem(&configuracion_act);
+    }
+    else {
+        ui->grafico->setInteraction(QCP::iSelectOther);
     }
 }
 
@@ -398,15 +457,15 @@ str_config str_config::leer_mem()
     lect=in.readLine();
     cfg_def.onda=lect.toInt();
 
-    if(cfg_def.onda == 3) {
-        cfg_def.valores_arb.clear();
-        while(!in.atEnd()) {
-            lect=in.readLine();
+//    if(cfg_def.onda == 3) {
+//        cfg_def.valores_arb.clear();
+//        while(!in.atEnd()) {
+//            lect=in.readLine();
 
-            if(!in.atEnd())
-                cfg_def.valores_arb.append(lect.toDouble());
-        }
-    }
+//            if(!in.atEnd())
+//                cfg_def.valores_arb.append(lect.toDouble());
+//        }
+//    }
 
     arch_conf.close();
 
@@ -421,11 +480,9 @@ void str_config::escribir_mem(str_config *actual)
     QTextStream out(&arch_conf);
     out<<actual->vpp<<endl<<actual->offset<<endl<<actual->freq<<endl<<actual->freq_mult<<endl<<actual->onda<<endl;
 
-    if(actual->onda==3) {
-        for(int i=0;i<actual->valores_arb.size();i++) {
-            out<<actual->valores_arb[i]<<endl;
-        }
-    }
+//    for(int i=0;i<actual->valores_arb.size();i++) {
+//        out<<actual->valores_arb[i]<<endl;
+//    }
 
     arch_conf.close();
 }
@@ -503,5 +560,69 @@ void MainWindow::on_pBdivX_clicked()
     }
     else {
         opcdivx->hide();
+    }
+}
+
+void MainWindow::mousePress(QMouseEvent* evento)
+{
+  if(configuracion_act.onda == 3)
+    emit llamar_act(1,evento);
+}
+
+void MainWindow::mousMove(QMouseEvent* conecs)
+{
+    if(configuracion_act.onda == 3)
+        emit llamar_act(2,conecs);
+}
+
+void MainWindow::mousRelease(QMouseEvent* conecs)
+{
+    if(configuracion_act.onda == 3)
+        emit llamar_act(3,conecs);
+}
+
+void MainWindow::mover_graph(int estado,QMouseEvent* evento)
+{ //estado , 0: nada, 1: click, 2:moviendo con click, 3:solto
+
+    if(estado==1) {
+        if(act_estado==0) {
+            act_estado=1;
+            double xg=0,yg=0;
+            int i=0;
+
+            ui->grafico->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
+
+            if(xg<lim_tiempo) {
+                for(i=0;configuracion_act.valores_arb_x[i]<=xg;i++);
+
+                configuracion_act.valores_arb[i]=yg;
+
+                actualizar();
+            }
+        }
+    }
+
+    if(estado==2) {
+        if(act_estado==1 || act_estado==2) {
+            act_estado=1;
+            double xg=0,yg=0;
+            int i=0;
+
+            ui->grafico->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
+
+            if(xg<lim_tiempo) {
+                for(i=0;configuracion_act.valores_arb_x[i]<=xg;i++);
+
+                configuracion_act.valores_arb[i]=yg;
+
+                actualizar();
+            }
+        }
+    }
+
+    if(estado==3) {
+        if(act_estado==1 || act_estado==2) {
+            act_estado=0;
+        }
     }
 }

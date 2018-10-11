@@ -46,6 +46,7 @@ MainWindow::MainWindow(QWidget *parent) :
     opcdivy->inic(3);
     opcdivy->move(161,130);
     sOndas->move(241,70);
+    mOpc->move(439,232);
 
 
     ui->grafico->xAxis->setBasePen(QPen(Qt::blue,1));
@@ -444,6 +445,28 @@ void MainWindow::mod_arb(bool estado)
     else {
         ui->grafico->setInteraction(QCP::iSelectOther);
     }
+}
+
+float MainWindow::valory(float valorx)
+{
+    int i;
+    float res;
+    double yi,ymi,xi,xmi;
+
+    for(i=0;ui->grafico->graph(0)->dataMainKey(i) < valorx;i++);
+
+    yi=ui->grafico->graph(0)->dataMainValue(i);
+    ymi=ui->grafico->graph(0)->dataMainValue(i-1);
+    xi=ui->grafico->graph(0)->dataMainKey(i);
+    xmi=ui->grafico->graph(0)->dataMainKey(i-1);
+
+    if(yi > ymi)
+        res = ymi + (yi - ymi) * (valorx - (float)xmi)/(xi-xmi);
+
+    else
+        res = ymi - (ymi - yi) * (valorx - (float)xmi)/(xi-xmi);
+
+    return res;
 }
 
 str_config str_config::leer_mem()

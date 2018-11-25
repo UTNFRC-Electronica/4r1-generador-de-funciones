@@ -4,6 +4,7 @@
 #define c_muestras 1000
 #define c_muestras_arb 80
 #define c_muestras_enviar 300
+#define c_muestras_enviar_1s
 
 #include <QMainWindow>
 #include <QMouseEvent>

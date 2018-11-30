@@ -19,7 +19,7 @@ void main(void){
 		digitalWrite(19,0);
 		digitalWrite(20,0);
 		digitalWrite(21,0);
-		digitalWrite(23,0);
+		digitalWrite(26,0);
 
 		digitalWrite(6 ,1);
 		digitalWrite(12,1);
@@ -28,6 +28,6 @@ void main(void){
 		digitalWrite(19,1);
 		digitalWrite(20,1);
 		digitalWrite(21,1);
-		digitalWrite(23,1);
+		digitalWrite(26,1);
 	}
 }

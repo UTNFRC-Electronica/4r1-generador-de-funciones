@@ -149,7 +149,7 @@ main:
 	bic	r2, r2, #384
 	str	r2, [r3, #4]
 	ldr	r7, [r3, #4]
-	mov	r2, #8388608
+	mov	r2, #67108864
 	orr	r7, r7, r6
 	str	r7, [r3, #4]
 	ldr	r7, [r3, #4]
@@ -197,7 +197,6 @@ main:
 	str	r0, [r3, #40]
 	str	r1, [r3, #40]
 	str	r2, [r3, #40]
-
 	str	r6, [r3, #28]
 	str	r5, [r3, #28]
 	str	r4, [r3, #28]

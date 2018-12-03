@@ -4,7 +4,7 @@
 #define c_muestras 1000
 #define c_muestras_arb 80
 #define c_muestras_enviar 300
-#define c_muestras_enviar_1s
+#define c_muestras_enviar_1s 3000
 
 #include <QMainWindow>
 #include <QMouseEvent>
@@ -49,6 +49,8 @@ public:
     float limx;
     float limy;
     float lim_tiempo;
+    QVector<double> alxg,alyg;
+
     opciones *opcVppOffset;
     opciones *opcFreq;
     opciones *opcdivx;
@@ -56,6 +58,7 @@ public:
     selOndas *sOndas;
     menuOpc *mOpc;
 
+    void adaptar_todo(void);
 
     //double c_muestras;
     void actualizar(void);

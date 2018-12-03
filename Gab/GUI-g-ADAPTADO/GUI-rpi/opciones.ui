@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>160</width>
-    <height>301</height>
+    <width>128</width>
+    <height>200</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -34,10 +34,10 @@
   <widget class="QSlider" name="Sl1">
    <property name="geometry">
     <rect>
-     <x>32</x>
-     <y>42</y>
-     <width>15</width>
-     <height>259</height>
+     <x>25</x>
+     <y>28</y>
+     <width>12</width>
+     <height>172</height>
     </rect>
    </property>
    <property name="styleSheet">
@@ -50,10 +50,10 @@
   <widget class="QSlider" name="Sl2">
    <property name="geometry">
     <rect>
-     <x>111</x>
-     <y>42</y>
-     <width>15</width>
-     <height>259</height>
+     <x>88</x>
+     <y>28</y>
+     <width>12</width>
+     <height>172</height>
     </rect>
    </property>
    <property name="styleSheet">
@@ -66,10 +66,10 @@
   <widget class="QLabel" name="lbSl1">
    <property name="geometry">
     <rect>
-     <x>12</x>
+     <x>9</x>
      <y>1</y>
-     <width>53</width>
-     <height>39</height>
+     <width>42</width>
+     <height>26</height>
     </rect>
    </property>
    <property name="palette">
@@ -189,6 +189,11 @@
       </colorrole>
      </disabled>
     </palette>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>9</pointsize>
+    </font>
    </property>
    <property name="autoFillBackground">
     <bool>false</bool>
@@ -218,10 +223,10 @@
   <widget class="QLabel" name="lbSl2">
    <property name="geometry">
     <rect>
-     <x>93</x>
+     <x>74</x>
      <y>1</y>
-     <width>52</width>
-     <height>39</height>
+     <width>42</width>
+     <height>26</height>
     </rect>
    </property>
    <property name="palette">
@@ -341,6 +346,11 @@
       </colorrole>
      </disabled>
     </palette>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>9</pointsize>
+    </font>
    </property>
    <property name="styleSheet">
     <string notr="true">background: rgba(0,0,0,15)</string>
@@ -355,10 +365,10 @@
   <widget class="QPushButton" name="pushButton">
    <property name="geometry">
     <rect>
-     <x>80</x>
-     <y>157</y>
-     <width>30</width>
-     <height>30</height>
+     <x>72</x>
+     <y>104</y>
+     <width>16</width>
+     <height>10</height>
     </rect>
    </property>
    <property name="palette">
@@ -506,6 +516,12 @@
      </disabled>
     </palette>
    </property>
+   <property name="font">
+    <font>
+     <family>Ubuntu</family>
+     <pointsize>9</pointsize>
+    </font>
+   </property>
    <property name="text">
     <string>-</string>
    </property>
@@ -516,10 +532,10 @@
   <widget class="QPushButton" name="pBFS">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>60</y>
-     <width>31</width>
-     <height>31</height>
+     <x>40</x>
+     <y>40</y>
+     <width>20</width>
+     <height>20</height>
     </rect>
    </property>
    <property name="text">
@@ -531,8 +547,8 @@
    </property>
    <property name="iconSize">
     <size>
-     <width>23</width>
-     <height>23</height>
+     <width>20</width>
+     <height>20</height>
     </size>
    </property>
    <property name="flat">
@@ -542,10 +558,10 @@
   <widget class="QPushButton" name="PBFB">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>110</y>
-     <width>31</width>
-     <height>31</height>
+     <x>40</x>
+     <y>73</y>
+     <width>20</width>
+     <height>20</height>
     </rect>
    </property>
    <property name="text">
@@ -557,8 +573,8 @@
    </property>
    <property name="iconSize">
     <size>
-     <width>23</width>
-     <height>23</height>
+     <width>20</width>
+     <height>20</height>
     </size>
    </property>
    <property name="flat">
@@ -570,8 +586,8 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>160</width>
-     <height>301</height>
+     <width>128</width>
+     <height>200</height>
     </rect>
    </property>
    <property name="autoFillBackground">
@@ -587,10 +603,10 @@
   <widget class="QLabel" name="lEMF">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>90</y>
-     <width>41</width>
-     <height>21</height>
+     <x>40</x>
+     <y>60</y>
+     <width>32</width>
+     <height>14</height>
     </rect>
    </property>
    <property name="palette">
@@ -710,6 +726,11 @@
       </colorrole>
      </disabled>
     </palette>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>9</pointsize>
+    </font>
    </property>
    <property name="autoFillBackground">
     <bool>false</bool>
@@ -742,10 +763,10 @@
   <widget class="QPushButton" name="pBCS">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>160</y>
-     <width>31</width>
-     <height>31</height>
+     <x>40</x>
+     <y>106</y>
+     <width>20</width>
+     <height>20</height>
     </rect>
    </property>
    <property name="text">
@@ -757,8 +778,8 @@
    </property>
    <property name="iconSize">
     <size>
-     <width>23</width>
-     <height>23</height>
+     <width>20</width>
+     <height>20</height>
     </size>
    </property>
    <property name="flat">
@@ -768,10 +789,10 @@
   <widget class="QPushButton" name="PBCB">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>244</y>
-     <width>31</width>
-     <height>31</height>
+     <x>40</x>
+     <y>162</y>
+     <width>20</width>
+     <height>20</height>
     </rect>
    </property>
    <property name="text">
@@ -783,8 +804,8 @@
    </property>
    <property name="iconSize">
     <size>
-     <width>23</width>
-     <height>23</height>
+     <width>20</width>
+     <height>20</height>
     </size>
    </property>
    <property name="flat">
@@ -794,10 +815,10 @@
   <widget class="QLabel" name="lEC">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>190</y>
-     <width>41</width>
-     <height>21</height>
+     <x>40</x>
+     <y>126</y>
+     <width>32</width>
+     <height>14</height>
     </rect>
    </property>
    <property name="palette">
@@ -917,6 +938,13 @@
       </colorrole>
      </disabled>
     </palette>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>9</pointsize>
+     <weight>50</weight>
+     <bold>false</bold>
+    </font>
    </property>
    <property name="autoFillBackground">
     <bool>false</bool>
@@ -949,10 +977,10 @@
   <widget class="QLabel" name="lg1">
    <property name="geometry">
     <rect>
-     <x>60</x>
-     <y>208</y>
-     <width>21</width>
-     <height>16</height>
+     <x>48</x>
+     <y>138</y>
+     <width>16</width>
+     <height>10</height>
     </rect>
    </property>
    <property name="palette">
@@ -1072,6 +1100,11 @@
       </colorrole>
      </disabled>
     </palette>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>9</pointsize>
+    </font>
    </property>
    <property name="autoFillBackground">
     <bool>false</bool>
@@ -1101,10 +1134,10 @@
   <widget class="QLabel" name="lEC2">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>224</y>
-     <width>41</width>
-     <height>21</height>
+     <x>40</x>
+     <y>149</y>
+     <width>32</width>
+     <height>14</height>
     </rect>
    </property>
    <property name="palette">
@@ -1224,6 +1257,11 @@
       </colorrole>
      </disabled>
     </palette>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>9</pointsize>
+    </font>
    </property>
    <property name="autoFillBackground">
     <bool>false</bool>

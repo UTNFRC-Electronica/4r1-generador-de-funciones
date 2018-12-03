@@ -5,8 +5,8 @@ MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::MainWindow)
 {
-    ui->setupUi(this);    
-    move(0,0);
+    ui->setupUi(this);
+    //move(0,0);
 
     opcVppOffset=new opciones(this);
     opcFreq=new opciones(this);
@@ -38,16 +38,15 @@ MainWindow::MainWindow(QWidget *parent) :
     connect(mOpc,SIGNAL(restablecer_arb()),this,SLOT(restablecer_arb()));
 
     opcVppOffset->inic(0);
-    opcVppOffset->move(0,130);
+    opcVppOffset->move(0,86);
     opcFreq->inic(1);
-    opcFreq->move(161,130);
+    opcFreq->move(128,86);
     opcdivx->inic(2);
-    opcdivx->move(351,130);
+    opcdivx->move(280,86);
     opcdivy->inic(3);
-    opcdivy->move(161,130);
-    sOndas->move(241,70);
-    mOpc->move(439,232);
-
+    opcdivy->move(128,86);
+    sOndas->move(192,48);
+    mOpc->move(351,154);
 
     ui->grafico->xAxis->setBasePen(QPen(Qt::blue,1));
     ui->grafico->yAxis->setBasePen(QPen(Qt::blue,1));
@@ -111,6 +110,10 @@ MainWindow::MainWindow(QWidget *parent) :
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::adaptar_todo()
+{
 }
 
 void MainWindow::actualizar()
@@ -338,6 +341,8 @@ void MainWindow::leer_valores(int sel)
             configuracion_act.freq=opcFreq->leer_valor(0);
             configuracion_act.freq_mult=opcFreq->leer_mult();
 
+            acomodar_limx();
+            acomodar_limy();
             actualizar();
         }
         break;
@@ -346,6 +351,8 @@ void MainWindow::leer_valores(int sel)
         if(opcdivx->isVisible() == true) {
             limx=(float)((opcdivx->leer_valor(0))*5);
 
+            acomodar_limx();
+            acomodar_limy();
             actualizar();
         }
         break;
@@ -353,6 +360,9 @@ void MainWindow::leer_valores(int sel)
     case 10: {
         if(sOndas->isVisible() == true) {
             configuracion_act.onda=sOndas->tipo_onda;
+
+            acomodar_limx();
+            acomodar_limy();
 
             if(configuracion_act.onda!=3) {
                 mod_arb(false);
@@ -622,45 +632,57 @@ void MainWindow::mousRelease(QMouseEvent* conecs)
 void MainWindow::mover_graph(int estado,QMouseEvent* evento)
 { //estado , 0: nada, 1: click, 2:moviendo con click, 3:solto
 
+    double xg, yg;
+    int i;
+
     if(estado==1) {
         if(act_estado==0) {
             act_estado=1;
-            double xg=0,yg=0;
-            int i=0;
+            xg=0;
+            yg=0;
+            i=0;
 
             ui->grafico->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
 
-            if(xg<lim_tiempo) {
-                for(i=0;configuracion_act.valores_arb_x[i]<=xg;i++);
-
-                configuracion_act.valores_arb[i]=yg;
-
-                actualizar();
-            }
+            //if(!(abs(xg - alxg[alxg.size()-1]) < abs(std::min(xg,alxg[alxg.size()-1]))*std::numeric_limits<double>::epsilon())) {
+                alxg<<xg;
+                alyg<<yg;
+            //}
         }
     }
 
     if(estado==2) {
         if(act_estado==1 || act_estado==2) {
             act_estado=1;
-            double xg=0,yg=0;
-            int i=0;
+            xg=0;
+            yg=0;
+            i=0;
 
             ui->grafico->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
 
-            if(xg<lim_tiempo) {
-                for(i=0;configuracion_act.valores_arb_x[i]<=xg;i++);
-
-                configuracion_act.valores_arb[i]=yg;
-
-                actualizar();
-            }
+            //if(!(abs(xg - alxg[alxg.size()-1]) < abs(std::min(xg,alxg[alxg.size()-1]))*std::numeric_limits<double>::epsilon())) {
+                alxg<<xg;
+                alyg<<yg;
+            //}
         }
     }
 
     if(estado==3) {
         if(act_estado==1 || act_estado==2) {
             act_estado=0;
+
+            for(int j=0;j<alxg.size();j++) {
+                if(alxg[j]<lim_tiempo) {
+                    for(i=0;configuracion_act.valores_arb_x[i]<=alxg[j];i++);
+
+                    configuracion_act.valores_arb[i]=alyg[j];
+                }
+            }
+
+            actualizar();
+
+            alxg.clear();
+            alyg.clear();
         }
     }
 }

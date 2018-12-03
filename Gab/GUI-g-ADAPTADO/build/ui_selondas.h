@@ -1,7 +1,7 @@
 /********************************************************************************
 ** Form generated from reading UI file 'selondas.ui'
 **
-** Created by: Qt User Interface Compiler version 5.11.1
+** Created by: Qt User Interface Compiler version 5.11.0
 **
 ** WARNING! All changes made in this file will be lost when recompiling UI file!
 ********************************************************************************/
@@ -34,7 +34,7 @@ public:
     {
         if (selOndas->objectName().isEmpty())
             selOndas->setObjectName(QStringLiteral("selOndas"));
-        selOndas->resize(108, 363);
+        selOndas->resize(84, 240);
         QSizePolicy sizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
         sizePolicy.setHorizontalStretch(0);
         sizePolicy.setVerticalStretch(0);
@@ -43,10 +43,10 @@ public:
         selOndas->setStyleSheet(QStringLiteral("background: black"));
         gbondas = new QGroupBox(selOndas);
         gbondas->setObjectName(QStringLiteral("gbondas"));
-        gbondas->setGeometry(QRect(0, 0, 106, 361));
+        gbondas->setGeometry(QRect(0, 0, 84, 240));
         verticalLayoutWidget = new QWidget(gbondas);
         verticalLayoutWidget->setObjectName(QStringLiteral("verticalLayoutWidget"));
-        verticalLayoutWidget->setGeometry(QRect(4, 20, 101, 341));
+        verticalLayoutWidget->setGeometry(QRect(-10, 0, 101, 241));
         verticalLayout = new QVBoxLayout(verticalLayoutWidget);
         verticalLayout->setObjectName(QStringLiteral("verticalLayout"));
         verticalLayout->setContentsMargins(0, 0, 0, 0);
@@ -85,7 +85,7 @@ public:
         QIcon icon;
         icon.addFile(QStringLiteral(":/seno.png"), QSize(), QIcon::Normal, QIcon::Off);
         pBond_3->setIcon(icon);
-        pBond_3->setIconSize(QSize(70, 60));
+        pBond_3->setIconSize(QSize(56, 40));
         pBond_3->setFlat(true);
 
         verticalLayout->addWidget(pBond_3);
@@ -119,7 +119,7 @@ public:
         QIcon icon1;
         icon1.addFile(QStringLiteral(":/cuadrada.png"), QSize(), QIcon::Normal, QIcon::Off);
         pBond_4->setIcon(icon1);
-        pBond_4->setIconSize(QSize(70, 60));
+        pBond_4->setIconSize(QSize(56, 40));
         pBond_4->setFlat(true);
 
         verticalLayout->addWidget(pBond_4);
@@ -153,7 +153,7 @@ public:
         QIcon icon2;
         icon2.addFile(QStringLiteral(":/triangular.png"), QSize(), QIcon::Normal, QIcon::Off);
         pBond_2->setIcon(icon2);
-        pBond_2->setIconSize(QSize(70, 60));
+        pBond_2->setIconSize(QSize(56, 40));
         pBond_2->setFlat(true);
 
         verticalLayout->addWidget(pBond_2);
@@ -187,7 +187,7 @@ public:
         QIcon icon3;
         icon3.addFile(QStringLiteral(":/arb.png"), QSize(), QIcon::Normal, QIcon::Off);
         pBond_5->setIcon(icon3);
-        pBond_5->setIconSize(QSize(70, 60));
+        pBond_5->setIconSize(QSize(56, 40));
         pBond_5->setFlat(true);
 
         verticalLayout->addWidget(pBond_5);

@@ -14,6 +14,7 @@ MainWindow::MainWindow(QWidget *parent) :
     opcdivy=new opciones(this);
     sOndas=new selOndas(this);
     mOpc=new menuOpc(this);
+    escritura_valores=new QFile("valores_salida",this);
 
     opcVppOffset->hide();
     opcFreq->hide();
@@ -395,13 +396,38 @@ void MainWindow::enfocar()
 
 void MainWindow::tyv_valores()
 {
-    QVector<double> xe,ye;
+    double cantidad_muestras_total;
+    double sep;
 
-    switch (configuracion_act.onda) {
+    switch (configuracion_act.freq_mult) {
     case 0: {
+        cantidad_muestras_total=lim_tiempo*c_muestras_1ms;
+        break;
+    }
+    case 3: {
+        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000);
+        break;
+    }
+    case 6: {
+        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000);
+        break;
+    }
+    case 9: {
+        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000000);
+        break;
+    }
+    }
 
+    escritura_valores->open(QIODevice::WriteOnly | QIODevice::Text);
+    QTextStream escout(escritura_valores);
+
+    for(int i=1;i<=cantidad_muestras_total;i++) {
+        sep=lim_tiempo/cantidad_muestras_total;
+
+        escout<<QString::number(valory(i*sep))<<endl;
     }
-    }
+
+    escritura_valores->close();
 }
 
 void MainWindow::restablecer_arb()
@@ -457,7 +483,7 @@ void MainWindow::mod_arb(bool estado)
     }
 }
 
-float MainWindow::valory(float valorx)
+float MainWindow::valory(double valorx)
 {
     int i;
     float res;
@@ -466,9 +492,14 @@ float MainWindow::valory(float valorx)
     for(i=0;ui->grafico->graph(0)->dataMainKey(i) < valorx;i++);
 
     yi=ui->grafico->graph(0)->dataMainValue(i);
-    ymi=ui->grafico->graph(0)->dataMainValue(i-1);
+
+    if(i!=0)
+        ymi=ui->grafico->graph(0)->dataMainValue(i-1);
+
     xi=ui->grafico->graph(0)->dataMainKey(i);
-    xmi=ui->grafico->graph(0)->dataMainKey(i-1);
+
+    if(i!=0)
+        xmi=ui->grafico->graph(0)->dataMainKey(i-1);
 
     if(yi > ymi)
         res = ymi + (yi - ymi) * (valorx - (float)xmi)/(xi-xmi);

@@ -3,8 +3,7 @@
 #define PI 3.14159265
 #define c_muestras 1000
 #define c_muestras_arb 80
-#define c_muestras_enviar 300
-#define c_muestras_enviar_1s 3000
+#define c_muestras_1ms 10
 
 #include <QMainWindow>
 #include <QMouseEvent>
@@ -50,6 +49,7 @@ public:
     float limy;
     float lim_tiempo;
     QVector<double> alxg,alyg;
+    QFile *escritura_valores;
 
     opciones *opcVppOffset;
     opciones *opcFreq;
@@ -65,7 +65,7 @@ public:
     void acomodar_limx(void);
     void acomodar_limy(void);
     void mod_arb(bool estado);
-    float valory(float valorx);
+    float valory(double valorx);
     //void normalizar_conf(config* c_norm);
 
 private slots:

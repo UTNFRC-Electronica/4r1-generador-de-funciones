@@ -234,7 +234,7 @@ datos2='	b	.L16
 echo "$datos1" > programa.s
 for x in $(cat datos.txt); do 
 	for y in $(seq 0 7); do
-		if [ "${x:y:1}" == "1" ]; then
+		if [ "${x:y:1}" == "0" ]; then
 			case $y in 
 				0) echo -e "\tstr\t r6, [r3, #40]" >> programa.s; ;;
 				1) echo -e "\tstr\t r5, [r3, #40]" >> programa.s; ;;
@@ -264,9 +264,15 @@ gcc programa.s -o ejecutable
 echo 'Compile el ejecutable'
 sudo chmod +x ejecutable
 echo 'Le di permisos de ejecucion'
-sudo ./ejecutable &
+sudo nice -n -20 sudo ./ejecutable &
 echo 'Lo comence a ejecutar'
-peid="$(ps a|grep ejecutable|cut -d$'\n' -f1| cut -d' ' -f1)"
-echo "El PID del proceso que ejecute es: $peid"
-sudo taskset -cp 3 $peid
+peid1="$(ps a|grep "./ejecutable"|cut -d$'\n' -f1| cut -d' ' -f1)"
+echo "El PID del proceso que ejecute es: $peid1"
+peid2="$(ps a|grep "./ejecutable"|cut -d$'\n' -f2| cut -d' ' -f1)"
+echo "El PID del proceso hijo es: $peid2"
+peid3="$(ps a|grep "./ejecutable"|cut -d$'\n' -f3| cut -d' ' -f1)"
+echo "El PID del proceso hijo del hijo es: $peid3"
+sudo taskset -cp 2 $peid1
+sudo taskset -cp 2 $peid2
+sudo taskset -cp 3 $peid3
 echo 'Configure el proceso para que se ejecute solo en el tercer nucleo'

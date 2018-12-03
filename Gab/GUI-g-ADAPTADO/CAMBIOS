@@ -1,0 +1,10 @@
+. Cambiar todo a 480x320.
+	. Proporcion: (xf,yf)=(xi*4/5,yf*2/3)
+
+. Dejar ms/div fijo. (desactivar boton).
+. Cada vez que cambias frecuencia se vuelva a reacomodar la ms/div.
+. Hacer que entre en pantalla completa.
+. Tirar datos a archivo de salida (en binario, un valor por linea).
+. Normalizar valores haciendo que el valor pico sea 11111111.
+
+

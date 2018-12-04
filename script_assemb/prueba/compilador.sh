@@ -30,14 +30,14 @@ datos1='#include "EasyPIO.h"
 
 void main(void){
 	pioInit();
-	pinMode(6 ,1);
-	pinMode(12,1);
 	pinMode(13,1);
+	pinMode(6 ,1);
+	pinMode(5 ,1);
+	pinMode(0 ,1);
+	pinMode(1 ,1);
+	pinMode(12,1);
 	pinMode(16,1);
 	pinMode(19,1);
-	pinMode(20,1);
-	pinMode(21,1);
-	pinMode(26,1);
 
 	while(1){'
 datos2='	}
@@ -48,25 +48,25 @@ for x in $(cat datos.txt); do
 	for y in $(seq 0 7); do
 		if [ "${x:y:1}" == "1" ]; then
 			case $y in 
-				0) echo -e "digitalWrite(6 ,1);" >> programa.c; ;;
-				1) echo -e "digitalWrite(12,1);" >> programa.c; ;;
-				2) echo -e "digitalWrite(13,1);" >> programa.c; ;;
-				3) echo -e "digitalWrite(16,1);" >> programa.c; ;;
-				4) echo -e "digitalWrite(19,1);" >> programa.c; ;;
-				5) echo -e "digitalWrite(20,1);" >> programa.c; ;;
-				6) echo -e "digitalWrite(21,1);" >> programa.c; ;;
-				7) echo -e "digitalWrite(26,1);" >> programa.c; ;;
+				0) echo -e "digitalWrite(13,1);" >> programa.c; ;;
+				1) echo -e "digitalWrite(6 ,1);" >> programa.c; ;;
+				2) echo -e "digitalWrite(5 ,1);" >> programa.c; ;;
+				3) echo -e "digitalWrite(0 ,1);" >> programa.c; ;;
+				4) echo -e "digitalWrite(1 ,1);" >> programa.c; ;;
+				5) echo -e "digitalWrite(12,1);" >> programa.c; ;;
+				6) echo -e "digitalWrite(16,1);" >> programa.c; ;;
+				7) echo -e "digitalWrite(19,1);" >> programa.c; ;;
 			esac
 		else
 			case $y in 
-				0) echo -e "digitalWrite(6 ,0);" >> programa.c; ;;
-				1) echo -e "digitalWrite(12,0);" >> programa.c; ;;
-				2) echo -e "digitalWrite(13,0);" >> programa.c; ;;
-				3) echo -e "digitalWrite(16,0);" >> programa.c; ;;
-				4) echo -e "digitalWrite(19,0);" >> programa.c; ;;
-				5) echo -e "digitalWrite(20,0);" >> programa.c; ;;
-				6) echo -e "digitalWrite(21,0);" >> programa.c; ;;
-				7) echo -e "digitalWrite(26,0);" >> programa.c; ;;
+				0) echo -e "digitalWrite(13,0);" >> programa.c; ;;
+				1) echo -e "digitalWrite(6 ,0);" >> programa.c; ;;
+				2) echo -e "digitalWrite(5 ,0);" >> programa.c; ;;
+				3) echo -e "digitalWrite(0 ,0);" >> programa.c; ;;
+				4) echo -e "digitalWrite(1 ,0);" >> programa.c; ;;
+				5) echo -e "digitalWrite(12,0);" >> programa.c; ;;
+				6) echo -e "digitalWrite(16,0);" >> programa.c; ;;
+				7) echo -e "digitalWrite(19,0);" >> programa.c; ;;
 			esac
 		fi
 	done

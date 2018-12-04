@@ -399,6 +399,14 @@ void MainWindow::tyv_valores()
     double cantidad_muestras_total;
     double sep;
 
+    std::iterator a;
+
+    //for(int k=0;k<ui->grafico->graph(0)->dataMainValue());
+
+    a = *std::max_element(ui->grafico->graph(0)->data()->begin(), ui->grafico->graph(0)->data()->end());
+
+
+
     switch (configuracion_act.freq_mult) {
     case 0: {
         cantidad_muestras_total=lim_tiempo*c_muestras_1ms;
@@ -662,23 +670,24 @@ void MainWindow::mousRelease(QMouseEvent* conecs)
 
 void MainWindow::mover_graph(int estado,QMouseEvent* evento)
 { //estado , 0: nada, 1: click, 2:moviendo con click, 3:solto
-
-    double xg, yg;
-    int i;
+    double xg,yg;
 
     if(estado==1) {
         if(act_estado==0) {
             act_estado=1;
             xg=0;
             yg=0;
-            i=0;
+            int i=0;
 
             ui->grafico->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
 
-            //if(!(abs(xg - alxg[alxg.size()-1]) < abs(std::min(xg,alxg[alxg.size()-1]))*std::numeric_limits<double>::epsilon())) {
-                alxg<<xg;
-                alyg<<yg;
-            //}
+            if(xg<lim_tiempo) {
+                for(i=0;configuracion_act.valores_arb_x[i]<=xg;i++);
+
+                configuracion_act.valores_arb[i]=yg;
+
+                actualizar();
+            }
         }
     }
 
@@ -687,33 +696,23 @@ void MainWindow::mover_graph(int estado,QMouseEvent* evento)
             act_estado=1;
             xg=0;
             yg=0;
-            i=0;
+            int i=0;
 
             ui->grafico->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
 
-            //if(!(abs(xg - alxg[alxg.size()-1]) < abs(std::min(xg,alxg[alxg.size()-1]))*std::numeric_limits<double>::epsilon())) {
-                alxg<<xg;
-                alyg<<yg;
-            //}
+            if(xg<lim_tiempo) {
+                for(i=0;configuracion_act.valores_arb_x[i]<=xg;i++);
+
+                configuracion_act.valores_arb[i]=yg;
+
+                actualizar();
+            }
         }
     }
 
     if(estado==3) {
         if(act_estado==1 || act_estado==2) {
             act_estado=0;
-
-            for(int j=0;j<alxg.size();j++) {
-                if(alxg[j]<lim_tiempo) {
-                    for(i=0;configuracion_act.valores_arb_x[i]<=alxg[j];i++);
-
-                    configuracion_act.valores_arb[i]=alyg[j];
-                }
-            }
-
-            actualizar();
-
-            alxg.clear();
-            alyg.clear();
         }
     }
 }

@@ -48,7 +48,7 @@ public:
     float limx;
     float limy;
     float lim_tiempo;
-    QVector<double> alxg,alyg;
+    double Vmin,Vmax;
     QFile *escritura_valores;
 
     opciones *opcVppOffset;

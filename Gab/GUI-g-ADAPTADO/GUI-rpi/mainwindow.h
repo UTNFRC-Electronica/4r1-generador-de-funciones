@@ -10,6 +10,7 @@
 #include "opciones.h"
 #include "selondas.h"
 #include "menuopc.h"
+#include <bitset>
 
 typedef struct str_config {
     float vpp;
@@ -50,6 +51,7 @@ public:
     float lim_tiempo;
     double Vmin,Vmax;
     QFile *escritura_valores;
+    QFile *escritura_valores2;
 
     opciones *opcVppOffset;
     opciones *opcFreq;

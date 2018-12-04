@@ -7,6 +7,8 @@ MainWindow::MainWindow(QWidget *parent) :
 {
     ui->setupUi(this);
     //move(0,0);
+    Vmax=0;
+    Vmin=100;
 
     opcVppOffset=new opciones(this);
     opcFreq=new opciones(this);
@@ -15,6 +17,7 @@ MainWindow::MainWindow(QWidget *parent) :
     sOndas=new selOndas(this);
     mOpc=new menuOpc(this);
     escritura_valores=new QFile("valores_salida",this);
+    escritura_valores2=new QFile("caracteristicas",this);
 
     opcVppOffset->hide();
     opcFreq->hide();
@@ -268,7 +271,7 @@ void MainWindow::actualizar()
         QVector<double> x(c_muestras+1),y(c_muestras+1);
         double xt;
 
-        for(unsigned int i=0;i<c_muestras;i++) {
+        for(unsigned int i=0;i<c_muestras+1;i++) {
             x[i]=limx*i/c_muestras;
 
             xt=x[i]-lim_sup1*(int)((x[i])/lim_sup1);
@@ -376,6 +379,7 @@ void MainWindow::leer_valores(int sel)
                 actualizar();
                 opcVppOffset->setEnabled(false);
                 ui->pBVpp->setEnabled(false);
+                opcVppOffset->hide();
             }
 
             sOndas->hide();
@@ -399,13 +403,18 @@ void MainWindow::tyv_valores()
     double cantidad_muestras_total;
     double sep;
 
-    std::iterator a;
+    for(int k=0;ui->grafico->graph(0)->dataMainKey(k) < lim_tiempo;k++) {
+        if(ui->grafico->graph(0)->dataMainValue(k) > Vmax)
+            Vmax=ui->grafico->graph(0)->dataMainValue(k);
+        if(ui->grafico->graph(0)->dataMainValue(k) < Vmin)
+            Vmin=ui->grafico->graph(0)->dataMainValue(k);
+    }
 
-    //for(int k=0;k<ui->grafico->graph(0)->dataMainValue());
-
-    a = *std::max_element(ui->grafico->graph(0)->data()->begin(), ui->grafico->graph(0)->data()->end());
-
-
+    double intervalo=qFabs(Vmax - Vmin);
+    double ftemp1,ftemp2;
+    unsigned int itemp2;
+    char stemp;
+    std::bitset<8> *bstemp;
 
     switch (configuracion_act.freq_mult) {
     case 0: {
@@ -426,15 +435,27 @@ void MainWindow::tyv_valores()
     }
     }
 
+    escritura_valores2->open(QIODevice::WriteOnly | QIODevice::Text);
+    QTextStream escout2(escritura_valores2);
+
     escritura_valores->open(QIODevice::WriteOnly | QIODevice::Text);
     QTextStream escout(escritura_valores);
 
     for(int i=1;i<=cantidad_muestras_total;i++) {
         sep=lim_tiempo/cantidad_muestras_total;
+        ftemp1=qFabs(valory(i*sep) - Vmin);
+        ftemp1=ftemp1/intervalo;
+        itemp2=255*ftemp1;
 
-        escout<<QString::number(valory(i*sep))<<endl;
+        bstemp=new std::bitset<8>(itemp2);
+
+        escout<< QString::fromStdString(bstemp->to_string())<<endl;
+        delete bstemp;
     }
 
+    escout2<<QString::number(Vmin)<<endl<<QString::number(intervalo);
+
+    escritura_valores2->close();
     escritura_valores->close();
 }
 

@@ -702,7 +702,7 @@ void MainWindow::mover_graph(int estado,QMouseEvent* evento)
 
             ui->grafico->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
 
-            if(xg<lim_tiempo) {
+            if(xg<=lim_tiempo) {
                 for(i=0;configuracion_act.valores_arb_x[i]<=xg;i++);
 
                 configuracion_act.valores_arb[i]=yg;
@@ -721,7 +721,7 @@ void MainWindow::mover_graph(int estado,QMouseEvent* evento)
 
             ui->grafico->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
 
-            if(xg<lim_tiempo) {
+            if(xg<=lim_tiempo) {
                 for(i=0;configuracion_act.valores_arb_x[i]<=xg;i++);
 
                 configuracion_act.valores_arb[i]=yg;

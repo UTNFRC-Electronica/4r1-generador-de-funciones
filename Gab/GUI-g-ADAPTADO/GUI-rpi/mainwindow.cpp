@@ -410,10 +410,10 @@ void MainWindow::tyv_valores()
             Vmin=ui->grafico->graph(0)->dataMainValue(k);
     }
 
-    double intervalo=qFabs(Vmax - Vmin);
-    double ftemp1,ftemp2;
+    double it=Vmax - Vmin;
+    double intervalo=qFabs(it);
+    double ftemp1;
     unsigned int itemp2;
-    char stemp;
     std::bitset<8> *bstemp;
 
     switch (configuracion_act.freq_mult) {

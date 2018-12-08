@@ -32,11 +32,11 @@ public:
     {
         if (menuOpc->objectName().isEmpty())
             menuOpc->setObjectName(QStringLiteral("menuOpc"));
-        menuOpc->resize(159, 200);
+        menuOpc->resize(128, 133);
         menuOpc->setStyleSheet(QStringLiteral("background: rgba(0,0,0,130)"));
         verticalLayoutWidget = new QWidget(menuOpc);
         verticalLayoutWidget->setObjectName(QStringLiteral("verticalLayoutWidget"));
-        verticalLayoutWidget->setGeometry(QRect(0, 0, 160, 201));
+        verticalLayoutWidget->setGeometry(QRect(0, 0, 131, 141));
         verticalLayout = new QVBoxLayout(verticalLayoutWidget);
         verticalLayout->setObjectName(QStringLiteral("verticalLayout"));
         verticalLayout->setContentsMargins(10, 0, 10, 0);

@@ -12,6 +12,7 @@
 #include "menuopc.h"
 #include <bitset>
 #include <QTimer>
+#include <cstdlib>
 
 typedef struct str_config {
     float vpp;
@@ -54,6 +55,7 @@ public:
     double Vmin,Vmax;
     QFile *escritura_valores;
     QFile *escritura_valores2;
+    QFile *lectura_estado_act;
     int punt_e;
 
     opciones *opcVppOffset;

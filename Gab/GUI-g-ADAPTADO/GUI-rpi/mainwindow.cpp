@@ -20,6 +20,7 @@ MainWindow::MainWindow(QWidget *parent) :
     mOpc=new menuOpc(this);
     escritura_valores=new QFile("valores_salida",this);
     escritura_valores2=new QFile("caracteristicas",this);
+    lectura_estado_act=new QFile("estado", this);
     puntitos=new QTimer(this);
     puntitos->setInterval(300);
 
@@ -602,6 +603,19 @@ void MainWindow::tyv_valores()
     escritura_valores->close();
 
     system("./compilador.sh");
+
+    lectura_estado_act->open(QIODevice::ReadOnly | QIODevice::Text);
+
+    QString lect;
+    QTextStream in(lectura_estado_act);
+
+    do{
+    lectura_estado_act->seek(0);
+
+    lect=in.readLine();
+    } while (lect.toStdString().c_str()[0] == '0');
+
+    lectura_estado_act->close();
 
     puntitos->stop();
     ui->label_espera->hide();

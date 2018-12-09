@@ -1,8 +1,8 @@
 ﻿#ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 #define PI 3.14159265
-#define c_muestras 1000
-#define c_muestras_arb 80
+//#define c_muestras 1000
+//#define c_muestras_arb 80
 #define c_muestras_1ms 10
 
 #include <QMainWindow>
@@ -69,6 +69,10 @@ public:
     void mod_arb(bool estado);
     float valory(double valorx);
     //void normalizar_conf(config* c_norm);
+
+    int c_muestras;
+    int c_muestras_arb;
+    double cantidad_muestras_total;
 
 private slots:
     void on_pBVpp_clicked();

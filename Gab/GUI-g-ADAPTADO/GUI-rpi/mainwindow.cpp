@@ -9,6 +9,8 @@ MainWindow::MainWindow(QWidget *parent) :
     //move(0,0);
     Vmax=0;
     Vmin=100;
+    c_muestras=1000;
+    c_muestras_arb=80;
 
     opcVppOffset=new opciones(this);
     opcFreq=new opciones(this);
@@ -85,6 +87,39 @@ MainWindow::MainWindow(QWidget *parent) :
     configuracion_act=configuracion_act.leer_mem();
     acomodar_limx();
     acomodar_limy();
+
+    switch (configuracion_act.freq_mult) {
+    case 0: {
+        cantidad_muestras_total=lim_tiempo*c_muestras_1ms;
+        break;
+    }
+    case 3: {
+        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000);
+        break;
+    }
+    case 6: {
+        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000);
+        break;
+    }
+    case 9: {
+        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000000);
+        break;
+    }
+    }
+
+    if(cantidad_muestras_total >= 5 && cantidad_muestras_total <= 100) {
+        c_muestras=cantidad_muestras_total;
+        c_muestras_arb=cantidad_muestras_total;
+    }
+    else if (cantidad_muestras_total < 5){
+        c_muestras=5;
+        c_muestras_arb=5;
+    }
+    else if (cantidad_muestras_total > 100) {
+        c_muestras=100;
+        c_muestras_arb=100;
+    }
+
     if(configuracion_act.onda != 3) {
         mod_arb(false);
         actualizar();
@@ -158,7 +193,12 @@ void MainWindow::actualizar()
 
     qtemp2.clear();
 
-    qtemp2+=QString::number(limx);
+    for(int l=0;l<5;l++) {
+        if(QString::number(limx).toStdString().c_str()[l] == 0)
+            break;
+
+        qtemp2+=QString::number(limx).toStdString().c_str()[l];
+    }
 
     switch (c2) {
     case 3: {
@@ -291,7 +331,7 @@ void MainWindow::actualizar()
     case 3: {
         QVector<double> xv,yv;
 
-        ui->grafico->yAxis->setRange(-limy,limy);
+        ui->grafico->yAxis->setRange(-10,10);
 
         qtemp.clear();
 
@@ -311,8 +351,10 @@ void MainWindow::actualizar()
 
         for(int i=0;limx>=lim_tiempo*i;i++) {
             for(int j=0;j<configuracion_act.valores_arb_x.size();j++) {
-                xv<<configuracion_act.valores_arb_x[j]+lim_tiempo*i;
-                yv<<configuracion_act.valores_arb[j];
+                if(!(i!=0 && j==0)){
+                    xv<<configuracion_act.valores_arb_x[j]+lim_tiempo*i;
+                    yv<<configuracion_act.valores_arb[j];
+                }
             }
         }
 
@@ -345,8 +387,43 @@ void MainWindow::leer_valores(int sel)
             configuracion_act.freq=opcFreq->leer_valor(0);
             configuracion_act.freq_mult=opcFreq->leer_mult();
 
+            switch (configuracion_act.freq_mult) {
+            case 0: {
+                cantidad_muestras_total=lim_tiempo*c_muestras_1ms;
+                break;
+            }
+            case 3: {
+                cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000);
+                break;
+            }
+            case 6: {
+                cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000);
+                break;
+            }
+            case 9: {
+                cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000000);
+                break;
+            }
+            }
+
+            if(cantidad_muestras_total >= 5 && cantidad_muestras_total <= 100) {
+                c_muestras=cantidad_muestras_total;
+                c_muestras_arb=cantidad_muestras_total;
+            }
+            else if (cantidad_muestras_total < 5){
+                c_muestras=5;
+                c_muestras_arb=5;
+            }
+            else if (cantidad_muestras_total > 100) {
+                c_muestras=100;
+                c_muestras_arb=100;
+            }
+
             acomodar_limx();
             acomodar_limy();
+
+            mod_arb(true);
+
             actualizar();
         }
         break;
@@ -400,40 +477,55 @@ void MainWindow::enfocar()
 
 void MainWindow::tyv_valores()
 {
-    double cantidad_muestras_total;
     double sep;
 
-    for(int k=0;ui->grafico->graph(0)->dataMainKey(k) < lim_tiempo;k++) {
-        if(ui->grafico->graph(0)->dataMainValue(k) > Vmax)
-            Vmax=ui->grafico->graph(0)->dataMainValue(k);
-        if(ui->grafico->graph(0)->dataMainValue(k) < Vmin)
-            Vmin=ui->grafico->graph(0)->dataMainValue(k);
-    }
+//    for(int k=0;ui->grafico->graph(0)->dataMainKey(k) < lim_tiempo;k++) {
+//        if(ui->grafico->graph(0)->dataMainValue(k) > Vmax)
+//            Vmax=ui->grafico->graph(0)->dataMainValue(k);
+//        if(ui->grafico->graph(0)->dataMainValue(k) < Vmin)
+//            Vmin=ui->grafico->graph(0)->dataMainValue(k);
+//    }
 
-    double it=Vmax - Vmin;
-    double intervalo=qFabs(it);
+    double it;
+    double intervalo;
     double ftemp1;
     unsigned int itemp2;
     std::bitset<8> *bstemp;
 
-    switch (configuracion_act.freq_mult) {
-    case 0: {
-        cantidad_muestras_total=lim_tiempo*c_muestras_1ms;
-        break;
+//    switch (configuracion_act.freq_mult) {
+//    case 0: {
+//        cantidad_muestras_total=lim_tiempo*c_muestras_1ms;
+//        break;
+//    }
+//    case 3: {
+//        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000);
+//        break;
+//    }
+//    case 6: {
+//        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000);
+//        break;
+//    }
+//    case 9: {
+//        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000000);
+//        break;
+//    }
+//    }
+
+    float fftemp;
+    double ddtemp;
+
+    for(int k=0;k<cantidad_muestras_total;k++) {
+        ddtemp=lim_tiempo/cantidad_muestras_total;
+        fftemp=valory(k*ddtemp);
+
+        if(fftemp > Vmax)
+            Vmax=fftemp;
+        if(fftemp < Vmin)
+            Vmin=fftemp;
     }
-    case 3: {
-        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000);
-        break;
-    }
-    case 6: {
-        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000);
-        break;
-    }
-    case 9: {
-        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000000);
-        break;
-    }
-    }
+
+    it=Vmax - Vmin;
+    intervalo=qFabs(it);
 
     escritura_valores2->open(QIODevice::WriteOnly | QIODevice::Text);
     QTextStream escout2(escritura_valores2);
@@ -457,6 +549,8 @@ void MainWindow::tyv_valores()
 
     escritura_valores2->close();
     escritura_valores->close();
+
+    mOpc->hide();
 }
 
 void MainWindow::restablecer_arb()
@@ -464,6 +558,8 @@ void MainWindow::restablecer_arb()
     if(configuracion_act.onda==3) {
         mod_arb(true);
         actualizar();
+
+        mOpc->hide();
     }
 }
 
@@ -472,12 +568,7 @@ void MainWindow::acomodar_limx()
     limx=1000/(configuracion_act.freq);
     lim_tiempo=limx;
 
-    for(int i=0;i*5<1000;i++) {
-        if(limx <= i*5) {
-            limx = i*5;
-            break;
-            }
-    }
+    limx=1.1*limx;
 }
 
 void MainWindow::acomodar_limy()
@@ -702,7 +793,7 @@ void MainWindow::mover_graph(int estado,QMouseEvent* evento)
 
             ui->grafico->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
 
-            if(xg<=lim_tiempo) {
+            if(xg<lim_tiempo) {
                 for(i=0;configuracion_act.valores_arb_x[i]<=xg;i++);
 
                 configuracion_act.valores_arb[i]=yg;
@@ -721,7 +812,7 @@ void MainWindow::mover_graph(int estado,QMouseEvent* evento)
 
             ui->grafico->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
 
-            if(xg<=lim_tiempo) {
+            if(xg<lim_tiempo) {
                 for(i=0;configuracion_act.valores_arb_x[i]<=xg;i++);
 
                 configuracion_act.valores_arb[i]=yg;

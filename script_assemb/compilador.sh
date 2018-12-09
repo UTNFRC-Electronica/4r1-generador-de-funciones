@@ -159,26 +159,44 @@ main:
 	push	{r7, lr}
 	bl	pioInit
 	ldr	r3, .L18
-	mov	r6, #1
-	mov	lr, #64
+	mov	r1, #64
+	mov	ip, #1
 	ldr	r3, [r3]
-	mov	r5, #2
-	mov	r4, #32
-	ldr	r2, [r3]
-	mov	ip, #4096
-	bic	r2, r2, #6
-	str	r2, [r3]
-	ldr	r2, [r3]
-	mov	r0, #8192
-	orr	r2, r2, r6
-	str	r2, [r3]
-	ldr	r2, [r3]
-	mov	r1, #65536
-	bic	r2, r2, #48
-	str	r2, [r3]
+	mov	r6, #524288
+	mov	r5, #65536
+	ldr	r2, [r3, #4]
+	mov	r4, #4096
+	bic	r2, r2, #805306368
+	str	r2, [r3, #4]
+	ldr	r2, [r3, #4]
+	mov	lr, #2
+	orr	r2, r2, #134217728
+	str	r2, [r3, #4]
+	ldr	r2, [r3, #4]
+	mov	r0, #32
+	bic	r2, r2, #1572864
+	str	r2, [r3, #4]
+	ldr	r7, [r3, #4]
+	mov	r2, #8192
+	orr	r7, r7, #262144
+	str	r7, [r3, #4]
+	ldr	r7, [r3, #4]
+	bic	r7, r7, #384
+	str	r7, [r3, #4]
+	ldr	r7, [r3, #4]
+	orr	r7, r7, r1
+	str	r7, [r3, #4]
 	ldr	r7, [r3]
-	mov	r2, #524288
+	bic	r7, r7, #48
+	str	r7, [r3]
+	ldr	r7, [r3]
 	orr	r7, r7, #8
+	str	r7, [r3]
+	ldr	r7, [r3]
+	bic	r7, r7, #6
+	str	r7, [r3]
+	ldr	r7, [r3]
+	orr	r7, r7, ip
 	str	r7, [r3]
 	ldr	r7, [r3]
 	bic	r7, r7, #196608
@@ -193,28 +211,10 @@ main:
 	orr	r7, r7, #262144
 	str	r7, [r3]
 	ldr	r7, [r3, #4]
-	bic	r7, r7, #384
-	str	r7, [r3, #4]
-	ldr	r7, [r3, #4]
-	orr	r7, r7, lr
-	str	r7, [r3, #4]
-	ldr	r7, [r3, #4]
 	bic	r7, r7, #3072
 	str	r7, [r3, #4]
 	ldr	r7, [r3, #4]
 	orr	r7, r7, #512
-	str	r7, [r3, #4]
-	ldr	r7, [r3, #4]
-	bic	r7, r7, #1572864
-	str	r7, [r3, #4]
-	ldr	r7, [r3, #4]
-	orr	r7, r7, #262144
-	str	r7, [r3, #4]
-	ldr	r7, [r3, #4]
-	bic	r7, r7, #805306368
-	str	r7, [r3, #4]
-	ldr	r7, [r3, #4]
-	orr	r7, r7, #134217728
 	str	r7, [r3, #4]
 	b	.L19
 .L20:
@@ -239,25 +239,25 @@ for x in $(cat datos.txt); do
 	for y in $(seq 0 7); do
 		if [ "${x:y:1}" == "0" ]; then
 			case $y in 
-				0) echo -e "\tstr\t r6, [r3, #40]" >> programa.s; ;;
-				1) echo -e "\tstr\t r5, [r3, #40]" >> programa.s; ;;
-				2) echo -e "\tstr\t r4, [r3, #40]" >> programa.s; ;;
-				3) echo -e "\tstr\t lr, [r3, #40]" >> programa.s; ;;
-				4) echo -e "\tstr\t ip, [r3, #40]" >> programa.s; ;;
-				5) echo -e "\tstr\t r0, [r3, #40]" >> programa.s; ;;
-				6) echo -e "\tstr\t r1, [r3, #40]" >> programa.s; ;;
-				7) echo -e "\tstr\t r2, [r3, #40]\n" >> programa.s; ;;
+				7) echo -e "\tstr\t r6, [r3, #40]" >> programa.s; ;;
+				6) echo -e "\tstr\t r5, [r3, #40]" >> programa.s; ;;
+				5) echo -e "\tstr\t r4, [r3, #40]" >> programa.s; ;;
+				4) echo -e "\tstr\t lr, [r3, #40]" >> programa.s; ;;
+				3) echo -e "\tstr\t ip, [r3, #40]" >> programa.s; ;;
+				2) echo -e "\tstr\t r0, [r3, #40]" >> programa.s; ;;
+				1) echo -e "\tstr\t r1, [r3, #40]" >> programa.s; ;;
+				0) echo -e "\tstr\t r2, [r3, #40]\n" >> programa.s; ;;
 			esac
 		else
 			case $y in 
-				0) echo -e "\tstr\t r6, [r3, #28]" >> programa.s; ;;
-				1) echo -e "\tstr\t r5, [r3, #28]" >> programa.s; ;;
-				2) echo -e "\tstr\t r4, [r3, #28]" >> programa.s; ;;
-				3) echo -e "\tstr\t lr, [r3, #28]" >> programa.s; ;;
-				4) echo -e "\tstr\t ip, [r3, #28]" >> programa.s; ;;
-				5) echo -e "\tstr\t r0, [r3, #28]" >> programa.s; ;;
-				6) echo -e "\tstr\t r1, [r3, #28]" >> programa.s; ;;
-				7) echo -e "\tstr\t r2, [r3, #28]\n" >> programa.s; ;;
+				7) echo -e "\tstr\t r6, [r3, #28]" >> programa.s; ;;
+				6) echo -e "\tstr\t r5, [r3, #28]" >> programa.s; ;;
+				5) echo -e "\tstr\t r4, [r3, #28]" >> programa.s; ;;
+				4) echo -e "\tstr\t lr, [r3, #28]" >> programa.s; ;;
+				3) echo -e "\tstr\t ip, [r3, #28]" >> programa.s; ;;
+				2) echo -e "\tstr\t r0, [r3, #28]" >> programa.s; ;;
+				1) echo -e "\tstr\t r1, [r3, #28]" >> programa.s; ;;
+				0) echo -e "\tstr\t r2, [r3, #28]\n" >> programa.s; ;;
 			esac
 		fi
 	done
@@ -269,11 +269,11 @@ sudo chmod +x ejecutable
 echo 'Le di permisos de ejecucion'
 sudo nice -n -20 sudo ./ejecutable &
 echo 'Lo comence a ejecutar'
-peid1="$(ps a|grep "./ejecutable"|cut -d$'\n' -f1| cut -d' ' -f1)"
+peid1="$(ps a|grep "./ejecutable"|cut -d$'\n' -f1| cut -d' ' -f2)"
 echo "El PID del proceso que ejecute es: $peid1"
-peid2="$(ps a|grep "./ejecutable"|cut -d$'\n' -f2| cut -d' ' -f1)"
+peid2="$(ps a|grep "./ejecutable"|cut -d$'\n' -f2| cut -d' ' -f2)"
 echo "El PID del proceso hijo es: $peid2"
-peid3="$(ps a|grep "./ejecutable"|cut -d$'\n' -f3| cut -d' ' -f1)"
+peid3="$(ps a|grep "./ejecutable"|cut -d$'\n' -f3| cut -d' ' -f2)"
 echo "El PID del proceso hijo del hijo es: $peid3"
 sudo taskset -cp 2 $peid1
 sudo taskset -cp 2 $peid2

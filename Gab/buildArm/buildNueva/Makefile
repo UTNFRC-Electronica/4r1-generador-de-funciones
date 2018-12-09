@@ -407,8 +407,7 @@ mainwindow.o: ../../GUI-g-ADAPTADO/GUI-rpi/mainwindow.cpp ../../GUI-g-ADAPTADO/G
 		../../GUI-g-ADAPTADO/GUI-rpi/opciones.h \
 		../../GUI-g-ADAPTADO/GUI-rpi/selondas.h \
 		../../GUI-g-ADAPTADO/GUI-rpi/menuopc.h \
-		ui_mainwindow.h \
-		../../GUI-g-ADAPTADO/GUI-rpi/qcustomplot.h
+		ui_mainwindow.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o mainwindow.o ../../GUI-g-ADAPTADO/GUI-rpi/mainwindow.cpp
 
 qcustomplot.o: ../../GUI-g-ADAPTADO/GUI-rpi/qcustomplot.cpp ../../GUI-g-ADAPTADO/GUI-rpi/qcustomplot.h

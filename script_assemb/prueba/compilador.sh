@@ -44,7 +44,7 @@ datos2='	}
 }'
 
 echo "$datos1" > programa.c
-for x in $(cat datos.txt); do 
+for x in $(cat /home/pi/gitsaso/nuevo/generador-de-funciones/script_assemb/prueba/datos.txt); do 
 	for y in $(seq 0 7); do
 		if [ "${x:y:1}" == "1" ]; then
 			case $y in 

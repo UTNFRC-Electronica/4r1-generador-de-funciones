@@ -159,26 +159,44 @@ main:
 	push	{r7, lr}
 	bl	pioInit
 	ldr	r3, .L18
-	mov	r6, #64
-	mov	r5, #4096
+	mov	r6, #1
+	mov	lr, #64
 	ldr	r3, [r3]
-	mov	r4, #8192
-	mov	lr, #65536
+	mov	r5, #2
+	mov	r4, #32
 	ldr	r2, [r3]
-	mov	ip, #524288
-	bic	r2, r2, #1572864
+	mov	ip, #4096
+	bic	r2, r2, #6
 	str	r2, [r3]
 	ldr	r2, [r3]
-	mov	r0, #1048576
-	orr	r2, r2, #262144
+	mov	r0, #8192
+	orr	r2, r2, r6
 	str	r2, [r3]
-	ldr	r2, [r3, #4]
-	mov	r1, #2097152
-	bic	r2, r2, #384
-	str	r2, [r3, #4]
+	ldr	r2, [r3]
+	mov	r1, #65536
+	bic	r2, r2, #48
+	str	r2, [r3]
+	ldr	r7, [r3]
+	mov	r2, #524288
+	orr	r7, r7, #8
+	str	r7, [r3]
+	ldr	r7, [r3]
+	bic	r7, r7, #196608
+	str	r7, [r3]
+	ldr	r7, [r3]
+	orr	r7, r7, #32768
+	str	r7, [r3]
+	ldr	r7, [r3]
+	bic	r7, r7, #1572864
+	str	r7, [r3]
+	ldr	r7, [r3]
+	orr	r7, r7, #262144
+	str	r7, [r3]
 	ldr	r7, [r3, #4]
-	mov	r2, #67108864
-	orr	r7, r7, r6
+	bic	r7, r7, #384
+	str	r7, [r3, #4]
+	ldr	r7, [r3, #4]
+	orr	r7, r7, lr
 	str	r7, [r3, #4]
 	ldr	r7, [r3, #4]
 	bic	r7, r7, #3072
@@ -198,30 +216,15 @@ main:
 	ldr	r7, [r3, #4]
 	orr	r7, r7, #134217728
 	str	r7, [r3, #4]
-	ldr	r7, [r3, #8]
-	bic	r7, r7, #6
-	str	r7, [r3, #8]
-	ldr	r7, [r3, #8]
-	orr	r7, r7, #1
-	str	r7, [r3, #8]
-	ldr	r7, [r3, #8]
-	bic	r7, r7, #48
-	str	r7, [r3, #8]
-	ldr	r7, [r3, #8]
-	orr	r7, r7, #8
-	str	r7, [r3, #8]
-	ldr	r7, [r3, #8]
-	bic	r7, r7, #1572864
-	str	r7, [r3, #8]
-	ldr	r7, [r3, #8]
-	orr	r7, r7, #262144
-	str	r7, [r3, #8]
-.L16:'
-datos2='	b	.L16
-.L19:
+	b	.L19
+.L20:
 	.align	2
 .L18:
 	.word	gpio
+.L19:
+.L16:'
+
+datos2='	b	.L16
 	.size	main, .-main
 	.comm	gpio,4,4
 	.section	.rodata.str1.4,"aMS",%progbits,1
@@ -230,7 +233,7 @@ datos2='	b	.L16
 	.ascii	"/dev/mem\000"
 	.ident	"GCC: (Raspbian 6.3.0-18+rpi1+deb9u1) 6.3.0 20170516"
 	.section	.note.GNU-stack,"",%progbits'
-
+	
 echo "$datos1" > programa.s
 for x in $(cat datos.txt); do 
 	for y in $(seq 0 7); do

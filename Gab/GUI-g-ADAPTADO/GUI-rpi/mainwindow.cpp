@@ -82,6 +82,7 @@ MainWindow::MainWindow(QWidget *parent) :
 
     ui->grafico->addGraph();
     ui->grafico->graph(0)->setPen(QPen(QColor(255,0,0),3));
+    ui->grafico->graph(0)->setLineStyle((QCPGraph::LineStyle)QCPGraph::lsStepLeft);
     ui->grafico->yAxis->ticker()->setTickCount(10);
 
     configuracion_act=configuracion_act.leer_mem();
@@ -125,12 +126,15 @@ MainWindow::MainWindow(QWidget *parent) :
         actualizar();
         ui->pBVpp->setEnabled(true);
         opcVppOffset->setEnabled(true);
+        ui->pBdivY->setEnabled(false);
     }
     else {
+        arb_rango=10;
         mod_arb(true);
         actualizar();
         ui->pBVpp->setEnabled(false);
         opcVppOffset->setEnabled(false);
+        ui->pBdivY->setEnabled(true);
     }
 
 //    ui->grafico->xAxis->setRange(0,20);
@@ -162,6 +166,38 @@ void MainWindow::actualizar()
     int c2;
     QString qtemp,qtemp2;
     configuracion_act.escribir_mem(&configuracion_act);
+
+    switch (configuracion_act.freq_mult) {
+    case 0: {
+        cantidad_muestras_total=lim_tiempo*c_muestras_1ms;
+        break;
+    }
+    case 3: {
+        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000);
+        break;
+    }
+    case 6: {
+        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000);
+        break;
+    }
+    case 9: {
+        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000000);
+        break;
+    }
+    }
+
+    if(cantidad_muestras_total >= 5 && cantidad_muestras_total <= 100) {
+        c_muestras=cantidad_muestras_total;
+        c_muestras_arb=cantidad_muestras_total;
+    }
+    else if (cantidad_muestras_total < 5){
+        c_muestras=5;
+        c_muestras_arb=5;
+    }
+    else if (cantidad_muestras_total > 100) {
+        c_muestras=100;
+        c_muestras_arb=100;
+    }
 
     switch (configuracion_act.onda) {
     case 0: {
@@ -288,7 +324,7 @@ void MainWindow::actualizar()
 
             if(xt<=lim_sup1/2)
                 y[i]=((configuracion_act.vpp)/2)+configuracion_act.offset;
-            else
+            if(xt>=lim_sup1/2)
                 y[i]=-((configuracion_act.vpp)/2)+configuracion_act.offset;
         }
 
@@ -331,16 +367,13 @@ void MainWindow::actualizar()
     case 3: {
         QVector<double> xv,yv;
 
-        ui->grafico->yAxis->setRange(-10,10);
+        ui->grafico->yAxis->setRange(-arb_rango,arb_rango);
 
         qtemp.clear();
 
-        if(lim_sup2==15)
-            qtemp+=QString::number((lim_sup2/6));
-        else
-            qtemp+=QString::number((lim_sup2/5));
+        qtemp+=QString::number(arb_rango);
 
-        qtemp+=" V/div";
+        qtemp+=" V";
         ui->pBdivY->setText(qtemp);
 
         configuracion_act.valores_arb_x.clear();
@@ -450,12 +483,15 @@ void MainWindow::leer_valores(int sel)
                 actualizar();
                 opcVppOffset->setEnabled(true);
                 ui->pBVpp->setEnabled(true);
+                ui->pBdivY->setEnabled(false);
             }
             else {
+                arb_rango=10;
                 mod_arb(true);
                 actualizar();
                 opcVppOffset->setEnabled(false);
                 ui->pBVpp->setEnabled(false);
+                ui->pBdivY->setEnabled(true);
                 opcVppOffset->hide();
             }
 
@@ -537,6 +573,13 @@ void MainWindow::tyv_valores()
         sep=lim_tiempo/cantidad_muestras_total;
         ftemp1=qFabs(valory(i*sep) - Vmin);
         ftemp1=ftemp1/intervalo;
+        if(configuracion_act.onda == 1 ) {
+            if(ftemp1 > 0)
+                ftemp1=1;
+            else
+                ftemp1=0;
+        }
+
         itemp2=255*ftemp1;
 
         bstemp=new std::bitset<8>(itemp2);
@@ -556,6 +599,7 @@ void MainWindow::tyv_valores()
 void MainWindow::restablecer_arb()
 {
     if(configuracion_act.onda==3) {
+        arb_rango=10;
         mod_arb(true);
         actualizar();
 
@@ -595,6 +639,8 @@ void MainWindow::mod_arb(bool estado)
             configuracion_act.valores_arb_x<<j*(lim_tiempo/c_muestras_arb);
             configuracion_act.valores_arb<<0;
         }
+
+        arb_rango=10;
 
         configuracion_act.escribir_mem(&configuracion_act);
     }
@@ -836,4 +882,18 @@ void MainWindow::on_pBopc_clicked()
     else
         mOpc->hide();
 
+}
+
+void MainWindow::on_pBdivY_clicked()
+{
+    switch (arb_rango) {
+    case 10: arb_rango=2;
+            break;
+    case 2: arb_rango=5;
+            break;
+    case 5: arb_rango=10;
+            break;
+    }
+
+    actualizar();
 }

@@ -3,7 +3,7 @@
 #define PI 3.14159265
 //#define c_muestras 1000
 //#define c_muestras_arb 80
-#define c_muestras_1ms 4000
+#define c_muestras_1ms 3333
 
 #include <QMainWindow>
 #include <QMouseEvent>

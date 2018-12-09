@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+echo '0' > estado
 sudo echo "Sudo adquirido"
 quilal=$(ps a|grep ejecutable|wc -l)
 if [ "$quilal" == "1" ]
@@ -279,3 +280,4 @@ sudo taskset -cp 2 $peid1
 sudo taskset -cp 2 $peid2
 sudo taskset -cp 3 $peid3
 echo 'Configure el proceso para que se ejecute solo en el tercer nucleo'
+echo '1' > estado

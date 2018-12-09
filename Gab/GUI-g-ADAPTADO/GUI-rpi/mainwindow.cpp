@@ -20,6 +20,8 @@ MainWindow::MainWindow(QWidget *parent) :
     mOpc=new menuOpc(this);
     escritura_valores=new QFile("valores_salida",this);
     escritura_valores2=new QFile("caracteristicas",this);
+    puntitos=new QTimer(this);
+    puntitos->setInterval(300);
 
     opcVppOffset->hide();
     opcFreq->hide();
@@ -27,6 +29,7 @@ MainWindow::MainWindow(QWidget *parent) :
     opcdivy->hide();
     sOndas->hide();
     mOpc->hide();
+    ui->label_espera->hide();
 
     act_estado=0;
 
@@ -42,6 +45,7 @@ MainWindow::MainWindow(QWidget *parent) :
     connect(this, SIGNAL(llamar_act(int,QMouseEvent*)),this, SLOT(mover_graph(int,QMouseEvent*)));
     connect(mOpc,SIGNAL(enviar_valores()),this,SLOT(tyv_valores()));
     connect(mOpc,SIGNAL(restablecer_arb()),this,SLOT(restablecer_arb()));
+    connect(puntitos,SIGNAL(timeout()),this,SLOT(punt()));
 
     opcVppOffset->inic(0);
     opcVppOffset->move(0,86);
@@ -86,6 +90,7 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->grafico->yAxis->ticker()->setTickCount(10);
 
     configuracion_act=configuracion_act.leer_mem();
+    configuracion_act.freq_mult=3;
     acomodar_limx();
     acomodar_limy();
 
@@ -513,6 +518,9 @@ void MainWindow::enfocar()
 
 void MainWindow::tyv_valores()
 {
+    ui->label_espera->show();
+    puntitos->start();
+
     double sep;
 
 //    for(int k=0;ui->grafico->graph(0)->dataMainKey(k) < lim_tiempo;k++) {
@@ -593,6 +601,8 @@ void MainWindow::tyv_valores()
     escritura_valores2->close();
     escritura_valores->close();
 
+    puntitos->stop();
+    ui->label_espera->hide();
     mOpc->hide();
 }
 
@@ -824,6 +834,32 @@ void MainWindow::mousRelease(QMouseEvent* conecs)
 {
     if(configuracion_act.onda == 3)
         emit llamar_act(3,conecs);
+}
+
+void MainWindow::punt()
+{
+    QString qstemp;
+    qstemp.clear();
+    qstemp+="CARGANDO";
+
+    for(int i=0;i<punt_e;i++)
+    {
+        if(i<punt_e)
+            qstemp+=".";
+    }
+
+    ui->label_espera->setText(qstemp);
+
+    switch (punt_e) {
+    case 0: punt_e=1;
+            break;
+    case 1: punt_e=2;
+            break;
+    case 2: punt_e=3;
+            break;
+    case 3: punt_e=0;
+            break;
+    }
 }
 
 void MainWindow::mover_graph(int estado,QMouseEvent* evento)

@@ -11,6 +11,7 @@
 #include "selondas.h"
 #include "menuopc.h"
 #include <bitset>
+#include <QTimer>
 
 typedef struct str_config {
     float vpp;
@@ -53,6 +54,7 @@ public:
     double Vmin,Vmax;
     QFile *escritura_valores;
     QFile *escritura_valores2;
+    int punt_e;
 
     opciones *opcVppOffset;
     opciones *opcFreq;
@@ -60,6 +62,7 @@ public:
     opciones *opcdivy;
     selOndas *sOndas;
     menuOpc *mOpc;
+    QTimer *puntitos;
 
     void adaptar_todo(void);
 
@@ -91,6 +94,7 @@ private slots:
     void mover_graph(int estado,QMouseEvent* conecm);
     void mousMove(QMouseEvent* conecs);
     void mousRelease(QMouseEvent* conecs);
+    void punt(void);
 
     void on_pBopc_clicked();
 

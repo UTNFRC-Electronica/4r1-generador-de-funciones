@@ -269,11 +269,11 @@ sudo chmod +x ejecutable
 echo 'Le di permisos de ejecucion'
 sudo nice -n -20 sudo ./ejecutable &
 echo 'Lo comence a ejecutar'
-peid1="$(ps a|grep "./ejecutable"|cut -d$'\n' -f1| cut -d' ' -f2)"
+peid1="$(ps a|grep "./ejecutable"|cut -d$'\n' -f1| cut -d' ' -f1)"
 echo "El PID del proceso que ejecute es: $peid1"
-peid2="$(ps a|grep "./ejecutable"|cut -d$'\n' -f2| cut -d' ' -f2)"
+peid2="$(ps a|grep "./ejecutable"|cut -d$'\n' -f2| cut -d' ' -f1)"
 echo "El PID del proceso hijo es: $peid2"
-peid3="$(ps a|grep "./ejecutable"|cut -d$'\n' -f3| cut -d' ' -f2)"
+peid3="$(ps a|grep "./ejecutable"|cut -d$'\n' -f3| cut -d' ' -f1)"
 echo "El PID del proceso hijo del hijo es: $peid3"
 sudo taskset -cp 2 $peid1
 sudo taskset -cp 2 $peid2

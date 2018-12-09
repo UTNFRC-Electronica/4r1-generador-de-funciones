@@ -19,8 +19,8 @@
 
 QT_BEGIN_MOC_NAMESPACE
 struct qt_meta_stringdata_MainWindow_t {
-    QByteArrayData data[26];
-    char stringdata0[302];
+    QByteArrayData data[27];
+    char stringdata0[320];
 };
 #define QT_MOC_LITERAL(idx, ofs, len) \
     Q_STATIC_BYTE_ARRAY_DATA_HEADER_INITIALIZER_WITH_OFFSET(len, \
@@ -50,11 +50,12 @@ QT_MOC_LITERAL(17, 204, 8), // "mousMove"
 QT_MOC_LITERAL(18, 213, 6), // "conecs"
 QT_MOC_LITERAL(19, 220, 11), // "mousRelease"
 QT_MOC_LITERAL(20, 232, 16), // "on_pBopc_clicked"
-QT_MOC_LITERAL(21, 249, 12), // "leer_valores"
-QT_MOC_LITERAL(22, 262, 3), // "sel"
-QT_MOC_LITERAL(23, 266, 7), // "enfocar"
-QT_MOC_LITERAL(24, 274, 11), // "tyv_valores"
-QT_MOC_LITERAL(25, 286, 15) // "restablecer_arb"
+QT_MOC_LITERAL(21, 249, 17), // "on_pBdivY_clicked"
+QT_MOC_LITERAL(22, 267, 12), // "leer_valores"
+QT_MOC_LITERAL(23, 280, 3), // "sel"
+QT_MOC_LITERAL(24, 284, 7), // "enfocar"
+QT_MOC_LITERAL(25, 292, 11), // "tyv_valores"
+QT_MOC_LITERAL(26, 304, 15) // "restablecer_arb"
 
     },
     "MainWindow\0llamar_act\0\0estado\0"
@@ -64,8 +65,8 @@ QT_MOC_LITERAL(25, 286, 15) // "restablecer_arb"
     "event\0on_pBdivX_clicked\0mousePress\0"
     "evento\0mover_graph\0conecm\0mousMove\0"
     "conecs\0mousRelease\0on_pBopc_clicked\0"
-    "leer_valores\0sel\0enfocar\0tyv_valores\0"
-    "restablecer_arb"
+    "on_pBdivY_clicked\0leer_valores\0sel\0"
+    "enfocar\0tyv_valores\0restablecer_arb"
 };
 #undef QT_MOC_LITERAL
 
@@ -75,7 +76,7 @@ static const uint qt_meta_data_MainWindow[] = {
        7,       // revision
        0,       // classname
        0,    0, // classinfo
-      16,   14, // methods
+      17,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -83,24 +84,25 @@ static const uint qt_meta_data_MainWindow[] = {
        1,       // signalCount
 
  // signals: name, argc, parameters, tag, flags
-       1,    2,   94,    2, 0x06 /* Public */,
+       1,    2,   99,    2, 0x06 /* Public */,
 
  // slots: name, argc, parameters, tag, flags
-       6,    0,   99,    2, 0x08 /* Private */,
-       7,    0,  100,    2, 0x08 /* Private */,
-       8,    0,  101,    2, 0x08 /* Private */,
-       9,    0,  102,    2, 0x08 /* Private */,
-      10,    1,  103,    2, 0x08 /* Private */,
-      12,    0,  106,    2, 0x08 /* Private */,
-      13,    1,  107,    2, 0x08 /* Private */,
-      15,    2,  110,    2, 0x08 /* Private */,
-      17,    1,  115,    2, 0x08 /* Private */,
-      19,    1,  118,    2, 0x08 /* Private */,
-      20,    0,  121,    2, 0x08 /* Private */,
-      21,    1,  122,    2, 0x0a /* Public */,
-      23,    0,  125,    2, 0x0a /* Public */,
-      24,    0,  126,    2, 0x0a /* Public */,
-      25,    0,  127,    2, 0x0a /* Public */,
+       6,    0,  104,    2, 0x08 /* Private */,
+       7,    0,  105,    2, 0x08 /* Private */,
+       8,    0,  106,    2, 0x08 /* Private */,
+       9,    0,  107,    2, 0x08 /* Private */,
+      10,    1,  108,    2, 0x08 /* Private */,
+      12,    0,  111,    2, 0x08 /* Private */,
+      13,    1,  112,    2, 0x08 /* Private */,
+      15,    2,  115,    2, 0x08 /* Private */,
+      17,    1,  120,    2, 0x08 /* Private */,
+      19,    1,  123,    2, 0x08 /* Private */,
+      20,    0,  126,    2, 0x08 /* Private */,
+      21,    0,  127,    2, 0x08 /* Private */,
+      22,    1,  128,    2, 0x0a /* Public */,
+      24,    0,  131,    2, 0x0a /* Public */,
+      25,    0,  132,    2, 0x0a /* Public */,
+      26,    0,  133,    2, 0x0a /* Public */,
 
  // signals: parameters
     QMetaType::Void, QMetaType::Int, 0x80000000 | 4,    3,    5,
@@ -117,7 +119,8 @@ static const uint qt_meta_data_MainWindow[] = {
     QMetaType::Void, 0x80000000 | 4,   18,
     QMetaType::Void, 0x80000000 | 4,   18,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Int,   22,
+    QMetaType::Void,
+    QMetaType::Void, QMetaType::Int,   23,
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
@@ -143,10 +146,11 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 9: _t->mousMove((*reinterpret_cast< QMouseEvent*(*)>(_a[1]))); break;
         case 10: _t->mousRelease((*reinterpret_cast< QMouseEvent*(*)>(_a[1]))); break;
         case 11: _t->on_pBopc_clicked(); break;
-        case 12: _t->leer_valores((*reinterpret_cast< int(*)>(_a[1]))); break;
-        case 13: _t->enfocar(); break;
-        case 14: _t->tyv_valores(); break;
-        case 15: _t->restablecer_arb(); break;
+        case 12: _t->on_pBdivY_clicked(); break;
+        case 13: _t->leer_valores((*reinterpret_cast< int(*)>(_a[1]))); break;
+        case 14: _t->enfocar(); break;
+        case 15: _t->tyv_valores(); break;
+        case 16: _t->restablecer_arb(); break;
         default: ;
         }
     } else if (_c == QMetaObject::IndexOfMethod) {
@@ -187,13 +191,13 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 16)
+        if (_id < 17)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 16;
+        _id -= 17;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 16)
+        if (_id < 17)
             *reinterpret_cast<int*>(_a[0]) = -1;
-        _id -= 16;
+        _id -= 17;
     }
     return _id;
 }

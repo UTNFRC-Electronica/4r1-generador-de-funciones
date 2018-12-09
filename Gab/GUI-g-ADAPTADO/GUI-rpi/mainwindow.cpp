@@ -601,8 +601,11 @@ void MainWindow::tyv_valores()
     escritura_valores2->close();
     escritura_valores->close();
 
+    system("./compilador.sh");
+
     puntitos->stop();
     ui->label_espera->hide();
+
     mOpc->hide();
 }
 

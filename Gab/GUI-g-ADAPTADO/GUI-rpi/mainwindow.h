@@ -49,6 +49,7 @@ public:
     float limx;
     float limy;
     float lim_tiempo;
+    int arb_rango;
     double Vmin,Vmax;
     QFile *escritura_valores;
     QFile *escritura_valores2;
@@ -92,6 +93,8 @@ private slots:
     void mousRelease(QMouseEvent* conecs);
 
     void on_pBopc_clicked();
+
+    void on_pBdivY_clicked();
 
 public slots:
     void leer_valores(int sel);

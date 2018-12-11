@@ -4,6 +4,9 @@
 //#define c_muestras 1000
 //#define c_muestras_arb 80
 #define c_muestras_1ms 3333
+#define limitem_0 3
+#define limites_0 200
+//#define limitei_0
 
 #include <QMainWindow>
 #include <QMouseEvent>
@@ -76,6 +79,7 @@ public:
     float valory(double valorx);
     //void normalizar_conf(config* c_norm);
     void definir_muestras(void);
+    void verificar_limite(void); //sadasdasfasfda
 
     int c_muestras;
     int c_muestras_arb;
@@ -108,12 +112,16 @@ public slots:
     void enfocar(void);
     void tyv_valores(void);
     void restablecer_arb(void);
+    void enviandoValores(void);
+    void toggle_label_espera(bool qua);
+    void llamar_tle();
 
 private:
     Ui::MainWindow *ui;
 
 signals:
     void llamar_act(int estado, QMouseEvent* conec);
+    void sig_togg_le(bool que);
 };
 
 #endif // MAINWINDOW_H

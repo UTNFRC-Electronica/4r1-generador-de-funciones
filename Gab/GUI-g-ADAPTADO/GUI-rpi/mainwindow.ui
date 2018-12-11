@@ -1289,10 +1289,10 @@ Offset = </string>
         </colorrole>
         <colorrole role="Base">
          <brush brushstyle="SolidPattern">
-          <color alpha="255">
-           <red>255</red>
-           <green>255</green>
-           <blue>255</blue>
+          <color alpha="80">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
           </color>
          </brush>
         </colorrole>
@@ -1318,10 +1318,10 @@ Offset = </string>
         </colorrole>
         <colorrole role="Base">
          <brush brushstyle="SolidPattern">
-          <color alpha="255">
-           <red>255</red>
-           <green>255</green>
-           <blue>255</blue>
+          <color alpha="80">
+           <red>0</red>
+           <green>0</green>
+           <blue>0</blue>
           </color>
          </brush>
         </colorrole>
@@ -1382,7 +1382,7 @@ Offset = </string>
       <enum>QFrame::Box</enum>
      </property>
      <property name="text">
-      <string>CARGANDO...</string>
+      <string/>
      </property>
      <property name="textFormat">
       <enum>Qt::PlainText</enum>

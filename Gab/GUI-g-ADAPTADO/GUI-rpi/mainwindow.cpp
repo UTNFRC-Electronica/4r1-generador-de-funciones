@@ -11,6 +11,7 @@ MainWindow::MainWindow(QWidget *parent) :
     Vmin=100;
     c_muestras=1000;
     c_muestras_arb=80;
+    punt_e=0;
 
     opcVppOffset=new opciones(this);
     opcFreq=new opciones(this);
@@ -22,7 +23,7 @@ MainWindow::MainWindow(QWidget *parent) :
     escritura_valores2=new QFile("caracteristicas",this);
     lectura_estado_act=new QFile("estado", this);
     puntitos=new QTimer(this);
-    puntitos->setInterval(300);
+    puntitos->setInterval(450);
 
     opcVppOffset->hide();
     opcFreq->hide();
@@ -31,6 +32,8 @@ MainWindow::MainWindow(QWidget *parent) :
     sOndas->hide();
     mOpc->hide();
     ui->label_espera->hide();
+    //ui->label_espera->show();
+    //ui->label_espera->setWindowOpacity(0);
 
     act_estado=0;
 
@@ -44,9 +47,11 @@ MainWindow::MainWindow(QWidget *parent) :
     connect(ui->grafico, SIGNAL(mouseMove(QMouseEvent*)),this, SLOT(mousMove(QMouseEvent*)));
     connect(ui->grafico, SIGNAL(mouseRelease(QMouseEvent*)),this, SLOT(mousRelease(QMouseEvent*)));
     connect(this, SIGNAL(llamar_act(int,QMouseEvent*)),this, SLOT(mover_graph(int,QMouseEvent*)));
-    connect(mOpc,SIGNAL(enviar_valores()),this,SLOT(tyv_valores()));
+    connect(mOpc,SIGNAL(enviar_valores()),this,SLOT(enviandoValores()));
     connect(mOpc,SIGNAL(restablecer_arb()),this,SLOT(restablecer_arb()));
     connect(puntitos,SIGNAL(timeout()),this,SLOT(punt()));
+    //connect(this,SIGNAL(sig_togg_le(bool)),this,SLOT(toggle_label_espera(bool)));
+    //connect(mOpc,SIGNAL(enviar_valores()),this,SLOT(llamar_tle()));
 
     opcVppOffset->inic(0);
     opcVppOffset->move(0,86);
@@ -429,9 +434,6 @@ void MainWindow::enfocar()
 
 void MainWindow::tyv_valores()
 {
-    ui->label_espera->show();
-    puntitos->start();
-
     double sep;
 
 //    for(int k=0;ui->grafico->graph(0)->dataMainKey(k) < lim_tiempo;k++) {
@@ -514,23 +516,19 @@ void MainWindow::tyv_valores()
 
     system("./compilador.sh");
 
-    lectura_estado_act->open(QIODevice::ReadOnly | QIODevice::Text);
-
-    QString lect;
-    QTextStream in(lectura_estado_act);
+    char cltmp;
 
     do{
-    lectura_estado_act->seek(0);
+        if(!lectura_estado_act->isOpen()) {
+            lectura_estado_act->open(QIODevice::ReadOnly);
 
-    lect=in.readLine();
-    } while (lect.toStdString().c_str()[0] == '0');
+           if (lectura_estado_act->isOpen()) {
+                lectura_estado_act->getChar(&cltmp);
+                lectura_estado_act->close();
+            }
+        }
+    } while (cltmp == '0');
 
-    lectura_estado_act->close();
-
-    puntitos->stop();
-    ui->label_espera->hide();
-
-    mOpc->hide();
 }
 
 void MainWindow::restablecer_arb()
@@ -541,8 +539,58 @@ void MainWindow::restablecer_arb()
         mod_arb(true);
         actualizar();
 
+        ui->label_espera->hide();
+        ui->grafico->setEnabled(true);
         mOpc->hide();
     }
+}
+
+void MainWindow::enviandoValores()
+{
+    ui->label_espera->setText("CARGANDO...");
+
+    tyv_valores();
+
+    ui->label_espera->hide();
+    ui->grafico->setEnabled(true);
+    ui->label_espera->setText("");
+    mOpc->hide();
+}
+
+void MainWindow::toggle_label_espera(bool qua)
+{
+    if(qua) {
+        ui->label_espera->show();
+        //ui->label_espera->setVisible(true);
+        //ui->label_espera->setWindowOpacity(255);
+        //puntitos->start();
+    }
+    else {
+        //puntitos->stop();
+        //ui->label_espera->setWindowOpacity(0);
+        //ui->label_espera->setVisible(false);
+        ui->label_espera->hide();
+    }
+}
+
+void MainWindow::llamar_tle()
+{
+    toggle_label_espera(true);
+
+    char cltmp;
+
+    do{
+        if(!lectura_estado_act->isOpen()) {
+            lectura_estado_act->open(QIODevice::ReadOnly);
+
+            if (lectura_estado_act->isOpen()) {
+                lectura_estado_act->getChar(&cltmp);
+                lectura_estado_act->close();
+            }
+        }
+    } while (cltmp == '0');
+
+    toggle_label_espera(false);
 }
 
 void MainWindow::acomodar_limx()
@@ -616,24 +664,29 @@ float MainWindow::valory(double valorx)
 
 void MainWindow::definir_muestras()
 {
+    double prop;
+
     switch (configuracion_act.freq_mult) {
     case 0: {
-        cantidad_muestras_total=(lim_tiempo*c_muestras_1ms);
+        prop=c_muestras_1ms;
         break;
     }
     case 3: {
-        cantidad_muestras_total=(lim_tiempo* (c_muestras_1ms/1000));
+        prop=c_muestras_1ms/1000;
         break;
     }
     case 6: {
-        cantidad_muestras_total=(lim_tiempo* (c_muestras_1ms/1000000));
+        prop=c_muestras_1ms/1000000;
         break;
     }
     case 9: {
-        cantidad_muestras_total=(lim_tiempo* (c_muestras_1ms/1000000000));
+        prop=c_muestras_1ms/1000000000;
         break;
     }
     }
+
+    prop=lim_tiempo*prop;
+    cantidad_muestras_total=prop;
 
     if(cantidad_muestras_total >= 5 && cantidad_muestras_total <= 100) {
         c_muestras=cantidad_muestras_total;
@@ -648,6 +701,26 @@ void MainWindow::definir_muestras()
         c_muestras_arb=100;
     }
 
+}
+
+void MainWindow::verificar_limite()
+{
+    int mm, max, min;
+
+    switch(configuracion_act.onda) {
+    case 0: {
+        break;
+    }
+    case 1: {
+        break;
+    }
+    case 2: {
+        break;
+    }
+    case 3: {
+        break;
+    }
+    }
 }
 
 str_config str_config::leer_mem()
@@ -824,6 +897,8 @@ void MainWindow::punt()
     case 3: punt_e=0;
             break;
     }
+
+
 }
 
 void MainWindow::mover_graph(int estado,QMouseEvent* evento)
@@ -877,10 +952,18 @@ void MainWindow::mover_graph(int estado,QMouseEvent* evento)
 
 void MainWindow::on_pBopc_clicked()
 {
-    if(mOpc->isVisible() == false)
+    if(mOpc->isVisible() == false) {
+        //puntitos->start();
+        ui->grafico->setEnabled(false);
         mOpc->show();
-    else
+        ui->label_espera->show();
+    }
+    else{
+        //puntitos->stop();
+        ui->grafico->setEnabled(true);
         mOpc->hide();
+        ui->label_espera->hide();
+    }
 
 }
 

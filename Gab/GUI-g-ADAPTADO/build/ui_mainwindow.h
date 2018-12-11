@@ -275,10 +275,10 @@ public:
         QBrush brush4(QColor(0, 0, 0, 80));
         brush4.setStyle(Qt::SolidPattern);
         palette5.setBrush(QPalette::Active, QPalette::Button, brush4);
-        palette5.setBrush(QPalette::Active, QPalette::Base, brush1);
+        palette5.setBrush(QPalette::Active, QPalette::Base, brush4);
         palette5.setBrush(QPalette::Active, QPalette::Window, brush4);
         palette5.setBrush(QPalette::Inactive, QPalette::Button, brush4);
-        palette5.setBrush(QPalette::Inactive, QPalette::Base, brush1);
+        palette5.setBrush(QPalette::Inactive, QPalette::Base, brush4);
         palette5.setBrush(QPalette::Inactive, QPalette::Window, brush4);
         palette5.setBrush(QPalette::Disabled, QPalette::Button, brush4);
         palette5.setBrush(QPalette::Disabled, QPalette::Base, brush4);
@@ -342,7 +342,7 @@ public:
         pBdivX->setText(QApplication::translate("MainWindow", "10 ms/div", nullptr));
         pBdivY->setText(QApplication::translate("MainWindow", "5 V/div", nullptr));
         pBopc->setText(QString());
-        label_espera->setText(QApplication::translate("MainWindow", "CARGANDO...", nullptr));
+        label_espera->setText(QString());
         label->setText(QString());
         label_2->setText(QString());
         label_3->setText(QString());

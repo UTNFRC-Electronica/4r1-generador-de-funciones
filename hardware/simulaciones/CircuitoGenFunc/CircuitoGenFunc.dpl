@@ -1,0 +1,29 @@
+<Qucs Schematic 0.0.19>
+<Properties>
+  <View=-60,0,1444,935,1,0,0>
+  <Grid=10,10,0>
+  <DataSet=CircuitoGenFunc.dat>
+  <DataDisplay=CircuitoGenFunc.sch>
+  <OpenDisplay=1>
+  <Script=CircuitoGenFunc.m>
+  <RunScript=0>
+  <showFrame=0>
+  <FrameText0=Título>
+  <FrameText1=Dibujado por:>
+  <FrameText2=Fecha:>
+  <FrameText3=Revisión:>
+</Properties>
+<Symbol>
+</Symbol>
+<Components>
+</Components>
+<Wires>
+</Wires>
+<Diagrams>
+  <Rect 40 831 1357 801 3 #c0c0c0 1 00 1 0 0.001 0.02 1 -11.2464 2 13.0267 1 -1 0.2 1 315 0 225 "" "" "" "">
+	<"Vo.Vt" #0000ff 0 3 0 0 0>
+	<"Vm.Vt" #ff0000 0 3 0 0 0>
+  </Rect>
+</Diagrams>
+<Paintings>
+</Paintings>

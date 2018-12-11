@@ -75,10 +75,11 @@ public:
     void mod_arb(bool estado);
     float valory(double valorx);
     //void normalizar_conf(config* c_norm);
+    void definir_muestras(void);
 
     int c_muestras;
     int c_muestras_arb;
-    double cantidad_muestras_total;
+    int cantidad_muestras_total;
 
 private slots:
     void on_pBVpp_clicked();

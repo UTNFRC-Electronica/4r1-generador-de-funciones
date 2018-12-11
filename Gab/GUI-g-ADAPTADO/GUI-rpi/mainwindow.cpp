@@ -91,41 +91,13 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->grafico->yAxis->ticker()->setTickCount(10);
 
     configuracion_act=configuracion_act.leer_mem();
+    configuracion_act.freq=1;
     configuracion_act.freq_mult=3;
+    configuracion_act.escribir_mem(&configuracion_act);
     acomodar_limx();
     acomodar_limy();
 
-    switch (configuracion_act.freq_mult) {
-    case 0: {
-        cantidad_muestras_total=lim_tiempo*c_muestras_1ms;
-        break;
-    }
-    case 3: {
-        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000);
-        break;
-    }
-    case 6: {
-        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000);
-        break;
-    }
-    case 9: {
-        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000000);
-        break;
-    }
-    }
-
-    if(cantidad_muestras_total >= 5 && cantidad_muestras_total <= 100) {
-        c_muestras=cantidad_muestras_total;
-        c_muestras_arb=cantidad_muestras_total;
-    }
-    else if (cantidad_muestras_total < 5){
-        c_muestras=5;
-        c_muestras_arb=5;
-    }
-    else if (cantidad_muestras_total > 100) {
-        c_muestras=100;
-        c_muestras_arb=100;
-    }
+    definir_muestras();
 
     if(configuracion_act.onda != 3) {
         mod_arb(false);
@@ -172,38 +144,6 @@ void MainWindow::actualizar()
     int c2;
     QString qtemp,qtemp2;
     configuracion_act.escribir_mem(&configuracion_act);
-
-    switch (configuracion_act.freq_mult) {
-    case 0: {
-        cantidad_muestras_total=lim_tiempo*c_muestras_1ms;
-        break;
-    }
-    case 3: {
-        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000);
-        break;
-    }
-    case 6: {
-        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000);
-        break;
-    }
-    case 9: {
-        cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000000);
-        break;
-    }
-    }
-
-    if(cantidad_muestras_total >= 5 && cantidad_muestras_total <= 100) {
-        c_muestras=cantidad_muestras_total;
-        c_muestras_arb=cantidad_muestras_total;
-    }
-    else if (cantidad_muestras_total < 5){
-        c_muestras=5;
-        c_muestras_arb=5;
-    }
-    else if (cantidad_muestras_total > 100) {
-        c_muestras=100;
-        c_muestras_arb=100;
-    }
 
     switch (configuracion_act.onda) {
     case 0: {
@@ -389,7 +329,7 @@ void MainWindow::actualizar()
         }
 
         for(int i=0;limx>=lim_tiempo*i;i++) {
-            for(int j=0;j<configuracion_act.valores_arb_x.size();j++) {
+            for(int j=0;j<c_muestras_arb+1;j++) {
                 if(!(i!=0 && j==0)){
                     xv<<configuracion_act.valores_arb_x[j]+lim_tiempo*i;
                     yv<<configuracion_act.valores_arb[j];
@@ -426,41 +366,10 @@ void MainWindow::leer_valores(int sel)
             configuracion_act.freq=opcFreq->leer_valor(0);
             configuracion_act.freq_mult=opcFreq->leer_mult();
 
-            switch (configuracion_act.freq_mult) {
-            case 0: {
-                cantidad_muestras_total=lim_tiempo*c_muestras_1ms;
-                break;
-            }
-            case 3: {
-                cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000);
-                break;
-            }
-            case 6: {
-                cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000);
-                break;
-            }
-            case 9: {
-                cantidad_muestras_total=lim_tiempo* (c_muestras_1ms/1000000000);
-                break;
-            }
-            }
-
-            if(cantidad_muestras_total >= 5 && cantidad_muestras_total <= 100) {
-                c_muestras=cantidad_muestras_total;
-                c_muestras_arb=cantidad_muestras_total;
-            }
-            else if (cantidad_muestras_total < 5){
-                c_muestras=5;
-                c_muestras_arb=5;
-            }
-            else if (cantidad_muestras_total > 100) {
-                c_muestras=100;
-                c_muestras_arb=100;
-            }
-
             acomodar_limx();
             acomodar_limy();
 
+            definir_muestras();
             mod_arb(true);
 
             actualizar();
@@ -493,6 +402,7 @@ void MainWindow::leer_valores(int sel)
             }
             else {
                 arb_rango=10;
+                definir_muestras();
                 mod_arb(true);
                 actualizar();
                 opcVppOffset->setEnabled(false);
@@ -627,6 +537,7 @@ void MainWindow::restablecer_arb()
 {
     if(configuracion_act.onda==3) {
         arb_rango=10;
+        definir_muestras();
         mod_arb(true);
         actualizar();
 
@@ -701,6 +612,42 @@ float MainWindow::valory(double valorx)
         res = ymi - (ymi - yi) * (valorx - (float)xmi)/(xi-xmi);
 
     return res;
+}
+
+void MainWindow::definir_muestras()
+{
+    switch (configuracion_act.freq_mult) {
+    case 0: {
+        cantidad_muestras_total=(lim_tiempo*c_muestras_1ms);
+        break;
+    }
+    case 3: {
+        cantidad_muestras_total=(lim_tiempo* (c_muestras_1ms/1000));
+        break;
+    }
+    case 6: {
+        cantidad_muestras_total=(lim_tiempo* (c_muestras_1ms/1000000));
+        break;
+    }
+    case 9: {
+        cantidad_muestras_total=(lim_tiempo* (c_muestras_1ms/1000000000));
+        break;
+    }
+    }
+
+    if(cantidad_muestras_total >= 5 && cantidad_muestras_total <= 100) {
+        c_muestras=cantidad_muestras_total;
+        c_muestras_arb=cantidad_muestras_total;
+    }
+    else if (cantidad_muestras_total < 5){
+        c_muestras=5;
+        c_muestras_arb=5;
+    }
+    else if (cantidad_muestras_total > 100) {
+        c_muestras=100;
+        c_muestras_arb=100;
+    }
+
 }
 
 str_config str_config::leer_mem()
@@ -795,8 +742,8 @@ void MainWindow::on_pBfreq_clicked()
     }
 
     if(opcFreq->isVisible() == false) {
-        opcFreq->show();
         opcFreq->cargar_valor((int)(configuracion_act.freq),el);
+        opcFreq->show();
     }
     else {
         opcFreq->hide();

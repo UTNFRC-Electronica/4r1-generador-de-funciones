@@ -19,6 +19,7 @@ public:
     void cargar_valor (int avalor1);
     void cargar_valor (int avalor1, int avalor2);
     void cargar_valor (int avalor1, char esc); // 'H' hz, 'K' Khz, 'M' Mhz, 'G' Ghz
+    void cargar_valor_fre (int avalor1, int sel);
     ~opciones();
 
 private slots:

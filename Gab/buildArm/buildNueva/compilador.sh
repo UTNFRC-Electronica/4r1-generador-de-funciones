@@ -287,10 +287,10 @@ echo "Comienzo el traslado de datos"
 echo "$datos1" > programa.s
 echo "Comienzo la compilacion del programa intermedio de traslado"
 echo "$programaC" > programaC.c
-gcc programaC.c -o trasladoDatos
+taskset 0x8 gcc programaC.c -o trasladoDatos
 echo "Termine de compilar el programa intermedio de traslado"
 echo "Lo ejecuto"
-./trasladoDatos
+taskset 0x8 ./trasladoDatos
 #for x in $(cat valores_salida); do 
 #	for y in $(seq 0 7); do
 #		if [ "${x:y:1}" == "0" ]; then
@@ -321,20 +321,21 @@ echo "Lo ejecuto"
 echo "$datos2" >> programa.s
 echo "Termine el traslado de datos"
 echo "Comienzo la compilacion"
-gcc programa.s -o ejecutable
+taskset 0x8 gcc programa.s -o ejecutable
 echo 'Compile el ejecutable'
 sudo chmod +x ejecutable
 echo 'Le di permisos de ejecucion'
-sudo nice -n -20 sudo ./ejecutable &
+#sudo nice -n -20 sudo ./ejecutable &
+sudo nice -n -20 taskset 0x8 ./ejecutable &
 echo 'Lo comence a ejecutar'
-peid1="$(ps a|grep "./ejecutable"|cut -d$'\n' -f1| sed 's/^ *//'| cut -d' ' -f1)"
-echo "El PID del proceso que ejecute es: $peid1"
-peid2="$(ps a|grep "./ejecutable"|cut -d$'\n' -f2| sed 's/^ *//'| cut -d' ' -f1)"
-echo "El PID del proceso hijo es: $peid2"
-peid3="$(ps a|grep "./ejecutable"|cut -d$'\n' -f3| sed 's/^ *//'| cut -d' ' -f1)"
-echo "El PID del proceso hijo del hijo es: $peid3"
-sudo taskset -cp 2 $peid1
-sudo taskset -cp 2 $peid2
-sudo taskset -cp 3 $peid3
+#peid1="$(ps a|grep "./ejecutable"|cut -d$'\n' -f1| sed 's/^ *//'| cut -d' ' -f1)"
+#echo "El PID del proceso que ejecute es: $peid1"
+#peid2="$(ps a|grep "./ejecutable"|cut -d$'\n' -f2| sed 's/^ *//'| cut -d' ' -f1)"
+#echo "El PID del proceso hijo es: $peid2"
+#peid3="$(ps a|grep "./ejecutable"|cut -d$'\n' -f3| sed 's/^ *//'| cut -d' ' -f1)"
+#echo "El PID del proceso hijo del hijo es: $peid3"
+#sudo taskset -cp 2 $peid1
+#sudo taskset -cp 2 $peid2
+#sudo taskset -cp 3 $peid3
 echo 'Configure el proceso para que se ejecute solo en el tercer nucleo'
 echo '1' > estado

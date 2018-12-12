@@ -1,0 +1,1 @@
+cd /home/pi/gitsaso/elMasNuevo/generador-de-funciones/Gab/buildArm/buildNueva; taskset 0x4 /home/pi/gitsaso/elMasNuevo/generador-de-funciones/Gab/buildArm/buildNueva/GUI-rpi

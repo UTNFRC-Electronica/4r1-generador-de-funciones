@@ -266,8 +266,9 @@ int main(void){
 }
 "
 echo "Le mando los datos al Arduino"
-stty ispeed 115200 ospeed 115200 -F /dev/ttyACM0
-head -n 1 caracteristicas | sudo tee /dev/ttyACM0
+sudo stty -F /dev/ttyACM0 115200 cs8 -cstopb -parenb
+cat /dev/ttyACM0&
+head -n 1 caracteristicas > /dev/ttyACM0
 echo "Comienzo el traslado de datos"
 echo "$datos1" > programa.s
 echo "Comienzo la compilacion del programa intermedio de traslado"

@@ -1,6 +1,6 @@
 const int rele = 13;
 const int dacp[8] = {22, 24, 26, 28, 30, 32, 34, 36}; // MSB --> LSB
-const int dacn[8] = {38, 40, 42, 44, 46, 48, 50, 52}; // MSB --> LSB
+const int dacn[8] = {38, 40, 42, 45, 46, 48, 50, 52}; // MSB --> LSB
 
 //-----------Prototipos de funciones----------------
 void bin(byte);

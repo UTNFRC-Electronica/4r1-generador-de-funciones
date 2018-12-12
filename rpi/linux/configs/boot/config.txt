@@ -65,6 +65,6 @@ hdmi_cvt 480 320 60 6 0 0 0
 hdmi_drive=2
 
 force_turbo=1
-arm_freq=250
+arm_freq=1000
 gpu_freq=250
-sdram_freq=250
+sdram_freq=400

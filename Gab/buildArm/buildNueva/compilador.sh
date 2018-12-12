@@ -268,6 +268,7 @@ int main(void){
 echo "Le mando los datos al Arduino"
 sudo stty -F /dev/ttyACM0 115200 cs8 -cstopb -parenb
 cat /dev/ttyACM0&
+sleep 1
 head -n 1 caracteristicas > /dev/ttyACM0
 echo "Comienzo el traslado de datos"
 echo "$datos1" > programa.s

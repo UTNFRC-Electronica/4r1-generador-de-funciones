@@ -1,0 +1,18 @@
+. Agregar puntitos. !!
+. Ver como optimizar carga de puntos.
+
+. Agregar botoncito para agregar control mas fino. 
+. Cuando vas a dibujar en pantalla se salgan los menu. !!
+. Verificar valores. (triangular y senoidal) !
+	. No estan normalizadas.				 !
+
+. Acomodar cuando hay zoom en la arbitraria. !!
+
+. Parece que es cuando se cambia de señal se chispotea todo. !
+
+. REESTRUCTURAR TODO !
+---------------------------------------------------
+. arrancar timer cuando se abre la pantalla de opciones.
+	. parar cuando se cierra el menu manualmente o cuando termina de actualizar.
+	. leer_estado_f() lee 	
+

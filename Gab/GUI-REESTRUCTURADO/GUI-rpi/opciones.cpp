@@ -17,6 +17,11 @@ opciones::opciones(QWidget *parent) :
     ui->lEC->setVisible(false);
     ui->lEC2->setVisible(false);
     ui->lg1->setVisible(false);
+    ui->lbrango->setVisible(false);
+    ui->lbmult->setVisible(false);
+    ui->lbajus->setVisible(false);
+    ui->pBafs->setVisible(false);
+    ui->pBafb->setVisible(false);
 }
 
 void opciones::inic(int opc)
@@ -44,9 +49,14 @@ void opciones::inic(int opc)
         ui->lEMF->setVisible(false);
         ui->pBCS->setVisible(true);
         ui->PBCB->setVisible(true);
-        ui->lEC->setVisible(true);
-        ui->lEC2->setVisible(true);
-        ui->lg1->setVisible(true);
+        ui->lEC->setVisible(false);
+        ui->lEC2->setVisible(false);
+        ui->lg1->setVisible(false);
+        ui->lbrango->setVisible(true);
+        ui->lbmult->setVisible(true);
+        ui->lbajus->setVisible(true);
+        ui->pBafs->setVisible(true);
+        ui->pBafb->setVisible(true);
         setFixedWidth(100);
         break;
     }
@@ -67,6 +77,8 @@ void opciones::inic(int opc)
         break;
     }
     }
+
+
 }
 
 int opciones::leer_valor(bool sel)
@@ -165,7 +177,7 @@ void opciones::cargar_valor(int avalor1, char esc)
     ui->lEC2->setText(QString::number(100*(mult)));
 
     ui->Sl1->setValue(valortemp);
-
+    valor1=ui->Sl1->value();
 
     switch (esc) {
     case 'H': {
@@ -239,7 +251,7 @@ void opciones::cargar_valor_fre(int avalor1, int sel)
     ui->lEC2->setText(QString::number(100*(mult)));
 
     ui->Sl1->setValue(valortemp);
-
+    valor1=ui->Sl1->value();
 
     switch (sel) {
     case 0: {
@@ -352,6 +364,9 @@ void opciones::on_pBCS_clicked()
     ui->lEC2->setText(QString::number(100*(mult)));
     ui->Sl1->setRange(100*(mult-1),100*mult-1);
     ui->Sl1->setValue(100*(mult-1));
+
+    valor1=ui->Sl1->value();
+    valor2=ui->Sl2->value();
 }
 
 void opciones::on_PBCB_clicked()
@@ -385,4 +400,22 @@ void opciones::on_PBCB_clicked()
         ui->Sl1->setRange(100*(mult-1),100*mult-1);
 
     ui->Sl1->setValue(100*mult-1);
+    valor1=ui->Sl1->value();
+}
+
+void opciones::on_pBafs_clicked()
+{
+    valor1++;
+
+    ui->Sl1->setValue(valor1);
+
+    emit valor_cambiado(mod_act);
+}
+void opciones::on_pBafb_clicked()
+{
+    valor1--;
+
+    ui->Sl1->setValue(valor1);
+
+    emit valor_cambiado(mod_act);
 }

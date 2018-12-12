@@ -325,8 +325,12 @@ void MainWindow::leer_valores(int sel)
     switch (sel) {
     case 0: {
         if(opcVppOffset->isVisible() == true){
+            float ftemp;
+
             configuracion_act.vpp=(float)(opcVppOffset->leer_valor(0)/10);
-            configuracion_act.offset=(float)(opcVppOffset->leer_valor(1)/10);
+            ftemp=opcVppOffset->leer_valor(1);
+
+            configuracion_act.offset=ftemp/10;
 
             acomodar_limy();
             actualizar();
@@ -371,7 +375,7 @@ void MainWindow::tyv_valores()
     unsigned int itemp2;
     std::bitset<8> *bstemp;
     float fftemp;
-    double ddtemp;
+    double ddtemp, sum=0;
     int arb_rango_viejo;
 
     Vmax=-100;
@@ -400,6 +404,7 @@ void MainWindow::tyv_valores()
             Vmin=fftemp;
 
         vect_temp[k-1]=fftemp;
+        sum+=fftemp;
     }
 
     it=Vmax - Vmin;
@@ -433,13 +438,25 @@ void MainWindow::tyv_valores()
 
     QString qqtemp1, qqtemp2;
 
-    qqtemp1=QString::number(Vmin);
+    if(configuracion_act.onda == 3) {
+        ddtemp=cantidad_muestras_total;
+        qqtemp1=QString::number(sum/ddtemp);
+    }
+    else {
+        qqtemp1=QString::number(configuracion_act.offset);
+        sum=configuracion_act.offset;
+    }
 
-    if(Vmin >= 0) {
+    bool ap=false;
+
+    if(sum >= 0) {
         qqtemp2+='+';
 
         for(int l=0;l<4;l++) {
             if(qqtemp1.toStdString().c_str()[l] == 0)
+                ap=true;
+
+            if(ap)
             {
                 if(l == 1)
                     qqtemp2 += '.';
@@ -453,6 +470,9 @@ void MainWindow::tyv_valores()
     else {
         for(int l=0;l<5;l++) {
             if(qqtemp1.toStdString().c_str()[l] == 0)
+                ap=true;
+
+            if(ap)
             {
                 if(l == 2)
                     qqtemp2 += '.';
@@ -831,6 +851,22 @@ void MainWindow::on_pBond_clicked()
 
 void MainWindow::mousePress(QMouseEvent* evento)
 {
+
+    if(opcFreq->isVisible())
+        opcFreq->hide();
+
+    if(leer_estado->isActive())
+        leer_estado->stop();
+
+    if(puntitos->isActive())
+        puntitos->stop();
+
+    if(mOpc->isVisible())
+        mOpc->hide();
+
+    if(sOndas->isVisible())
+        sOndas->hide();
+
   if(configuracion_act.onda == 3)
     emit llamar_act(1,evento);
 }
@@ -884,21 +920,6 @@ void MainWindow::mover_graph(int estado,QMouseEvent* evento)
             yg=0;
             int i=0;
 
-            if(opcFreq->isVisible())
-                opcFreq->hide();
-
-            if(leer_estado->isActive())
-                leer_estado->stop();
-
-            if(puntitos->isActive())
-                puntitos->stop();
-
-            if(mOpc->isVisible())
-                mOpc->hide();
-
-            if(sOndas->isVisible())
-                sOndas->hide();
-
             ui->grafico->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
 
             if(xg<lim_tiempo) {
@@ -917,21 +938,6 @@ void MainWindow::mover_graph(int estado,QMouseEvent* evento)
             xg=0;
             yg=0;
             int i=0;
-
-            if(opcFreq->isVisible())
-                opcFreq->hide();
-
-            if(leer_estado->isActive())
-                leer_estado->stop();
-
-            if(puntitos->isActive())
-                puntitos->stop();
-
-            if(mOpc->isVisible())
-                mOpc->hide();
-
-            if(sOndas->isVisible())
-                sOndas->hide();
 
             ui->grafico->graph(0)->pixelsToCoords(evento->x(),evento->y(),xg,yg);
 

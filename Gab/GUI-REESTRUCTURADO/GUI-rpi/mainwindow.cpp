@@ -366,7 +366,7 @@ void MainWindow::leer_valores(int sel)
 
 void MainWindow::tyv_valores()
 {
-    double it;
+    float it;
     float ftemp1;
     unsigned int itemp2;
     std::bitset<8> *bstemp;

@@ -74,6 +74,8 @@ void configDAC(bool tOffset, float offset)
   {    
     digitalWrite(rele, LOW);
 
+    Serial.println(offset);
+
     for(int i=7; i>=0; i--)
       digitalWrite(dacn[i], LOW);
       
@@ -84,6 +86,8 @@ void configDAC(bool tOffset, float offset)
   else
   {
     digitalWrite(rele, HIGH);
+
+    Serial.println(offset);
     
     for(int i=7; i>=0; i--)
       digitalWrite(dacp[i], LOW);

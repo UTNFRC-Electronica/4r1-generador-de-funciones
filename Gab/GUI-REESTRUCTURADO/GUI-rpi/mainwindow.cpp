@@ -8,7 +8,7 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->setupUi(this);
 
     //Inicializacion de variables
-    Vmax=0;
+    Vmax=-100;
     Vmin=100;
     c_muestras=1000;
     c_muestras_arb=80;
@@ -373,6 +373,9 @@ void MainWindow::tyv_valores()
     float fftemp;
     double ddtemp;
     int arb_rango_viejo;
+
+    Vmax=-100;
+    Vmin=100;
 
     if(configuracion_act.onda == 3) {
         arb_rango_viejo=arb_rango;

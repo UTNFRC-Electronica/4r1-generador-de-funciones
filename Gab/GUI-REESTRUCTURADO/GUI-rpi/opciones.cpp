@@ -29,7 +29,7 @@ void opciones::inic(int opc)
         ui->lbSl1->setText("Vpp");
         ui->lbSl2->setText("Offset");
         ui->Sl1->setRange(0,200);
-        ui->Sl2->setRange(-100,100);
+        ui->Sl2->setRange(-40,40);
         ui->Sl1->setValue(valor1);
         ui->Sl2->setValue(valor2);
         break;
@@ -41,7 +41,7 @@ void opciones::inic(int opc)
         ui->pushButton->setVisible(false);
         ui->pBFS->setVisible(true);
         ui->PBFB->setVisible(true);
-        ui->lEMF->setVisible(true);
+        ui->lEMF->setVisible(false);
         ui->pBCS->setVisible(true);
         ui->PBCB->setVisible(true);
         ui->lEC->setVisible(true);

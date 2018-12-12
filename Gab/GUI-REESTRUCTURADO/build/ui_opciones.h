@@ -116,7 +116,7 @@ public:
         lbSl2->setAlignment(Qt::AlignCenter);
         pushButton = new QPushButton(opciones);
         pushButton->setObjectName(QStringLiteral("pushButton"));
-        pushButton->setGeometry(QRect(72, 104, 16, 10));
+        pushButton->setGeometry(QRect(72, 109, 16, 10));
         QPalette palette2;
         QBrush brush3(QColor(255, 255, 255, 255));
         brush3.setStyle(Qt::SolidPattern);

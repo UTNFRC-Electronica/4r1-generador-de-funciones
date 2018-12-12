@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-echo '0' > estado
 sudo echo "Sudo adquirido"
 quilal=$(ps a|grep ejecutable|wc -l)
 if [ "$quilal" == "1" ]
@@ -9,23 +8,6 @@ else
 	sudo killall ejecutable
 	echo "Mate todos los ejecutables viejos"
 fi
-#guail=$(ps a|grep compilador.sh|wc -l)
-#while [ "$guail" != "3" ]
-#do
-#	peidrepe=$(ps a|grep compilador.sh|cut -d$'\n' -f1| cut -d' ' -f1)
-#	if [ "$peidrepe" == "$$" ]
-#	then
-#		echo "Soy el unico compilador.sh corriendo"
-#	else
-#		sudo kill -9 $peidrepe
-#		echo "Intento matar un compilador repetido"
-#		echo $$
-#		echo $peidrepe
-#	fi
-#	guail=$(ps a|grep compilador.sh|wc -l)
-#	echo $guail
-#done
-#echo "Si el proceso se lanzo varias veces por las dudas intente matar los anteriores"
 
 datos1='	.arch armv6
 	.eabi_attribute 28, 1
@@ -283,58 +265,25 @@ int main(void){
 	return 0;
 }
 "
+echo "Le mando los datos al Arduino"
+stty ispeed 115200 ospeed 115200 -F /dev/ttyACM0
+head -n 1 caracteristicas | sudo tee /dev/ttyACM0
 echo "Comienzo el traslado de datos"
 echo "$datos1" > programa.s
 echo "Comienzo la compilacion del programa intermedio de traslado"
 echo "$programaC" > programaC.c
-gcc programaC.c -o trasladoDatos
+taskset 0x8 gcc programaC.c -o trasladoDatos
 echo "Termine de compilar el programa intermedio de traslado"
 echo "Lo ejecuto"
-./trasladoDatos
-#for x in $(cat valores_salida); do 
-#	for y in $(seq 0 7); do
-#		if [ "${x:y:1}" == "0" ]; then
-#			case $y in 
-#				7) echo -e "\tstr\t r6, [r3, #40]" >> programa.s; ;;
-#				6) echo -e "\tstr\t r5, [r3, #40]" >> programa.s; ;;
-#				5) echo -e "\tstr\t r4, [r3, #40]" >> programa.s; ;;
-#				4) echo -e "\tstr\t lr, [r3, #40]" >> programa.s; ;;
-#				3) echo -e "\tstr\t ip, [r3, #40]" >> programa.s; ;;
-#				2) echo -e "\tstr\t r0, [r3, #40]" >> programa.s; ;;
-#				1) echo -e "\tstr\t r1, [r3, #40]" >> programa.s; ;;
-#				0) echo -e "\tstr\t r2, [r3, #40]\n" >> programa.s; ;;
-#			esac
-#		else
-#			case $y in 
-#				7) echo -e "\tstr\t r6, [r3, #28]" >> programa.s; ;;
-#				6) echo -e "\tstr\t r5, [r3, #28]" >> programa.s; ;;
-#				5) echo -e "\tstr\t r4, [r3, #28]" >> programa.s; ;;
-#				4) echo -e "\tstr\t lr, [r3, #28]" >> programa.s; ;;
-#				3) echo -e "\tstr\t ip, [r3, #28]" >> programa.s; ;;
-#				2) echo -e "\tstr\t r0, [r3, #28]" >> programa.s; ;;
-#				1) echo -e "\tstr\t r1, [r3, #28]" >> programa.s; ;;
-#				0) echo -e "\tstr\t r2, [r3, #28]\n" >> programa.s; ;;
-#			esac
-#		fi
-#	done
-#done
+taskset 0x8 ./trasladoDatos
 echo "$datos2" >> programa.s
 echo "Termine el traslado de datos"
 echo "Comienzo la compilacion"
-gcc programa.s -o ejecutable
+taskset 0x8 gcc programa.s -o ejecutable
 echo 'Compile el ejecutable'
 sudo chmod +x ejecutable
 echo 'Le di permisos de ejecucion'
-sudo nice -n -20 sudo ./ejecutable &
+sudo nice -n -20 taskset 0x8 ./ejecutable &
 echo 'Lo comence a ejecutar'
-peid1="$(ps a|grep "./ejecutable"|cut -d$'\n' -f1| sed 's/^ *//'| cut -d' ' -f1)"
-echo "El PID del proceso que ejecute es: $peid1"
-peid2="$(ps a|grep "./ejecutable"|cut -d$'\n' -f2| sed 's/^ *//'| cut -d' ' -f1)"
-echo "El PID del proceso hijo es: $peid2"
-peid3="$(ps a|grep "./ejecutable"|cut -d$'\n' -f3| sed 's/^ *//'| cut -d' ' -f1)"
-echo "El PID del proceso hijo del hijo es: $peid3"
-sudo taskset -cp 2 $peid1
-sudo taskset -cp 2 $peid2
-sudo taskset -cp 3 $peid3
 echo 'Configure el proceso para que se ejecute solo en el tercer nucleo'
 echo '1' > estado

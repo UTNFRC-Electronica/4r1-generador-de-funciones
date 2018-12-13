@@ -15,7 +15,6 @@
 #include <QtWidgets/QButtonGroup>
 #include <QtWidgets/QHeaderView>
 #include <QtWidgets/QPushButton>
-#include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
 
 QT_BEGIN_NAMESPACE
@@ -23,8 +22,6 @@ QT_BEGIN_NAMESPACE
 class Ui_menuOpc
 {
 public:
-    QWidget *verticalLayoutWidget;
-    QVBoxLayout *verticalLayout;
     QPushButton *pBAct;
     QPushButton *pBRest;
 
@@ -33,15 +30,10 @@ public:
         if (menuOpc->objectName().isEmpty())
             menuOpc->setObjectName(QStringLiteral("menuOpc"));
         menuOpc->resize(128, 133);
-        menuOpc->setStyleSheet(QStringLiteral("background: rgba(0,0,0,130)"));
-        verticalLayoutWidget = new QWidget(menuOpc);
-        verticalLayoutWidget->setObjectName(QStringLiteral("verticalLayoutWidget"));
-        verticalLayoutWidget->setGeometry(QRect(0, 0, 131, 141));
-        verticalLayout = new QVBoxLayout(verticalLayoutWidget);
-        verticalLayout->setObjectName(QStringLiteral("verticalLayout"));
-        verticalLayout->setContentsMargins(10, 0, 10, 0);
-        pBAct = new QPushButton(verticalLayoutWidget);
+        menuOpc->setStyleSheet(QStringLiteral("background: rgb(0,0,0)"));
+        pBAct = new QPushButton(menuOpc);
         pBAct->setObjectName(QStringLiteral("pBAct"));
+        pBAct->setGeometry(QRect(10, 10, 111, 51));
         QPalette palette;
         QBrush brush(QColor(255, 255, 255, 255));
         brush.setStyle(Qt::SolidPattern);
@@ -100,11 +92,9 @@ public:
         pBAct->setAutoFillBackground(false);
         pBAct->setStyleSheet(QStringLiteral("background: rgba(50,50,50,100)"));
         pBAct->setFlat(false);
-
-        verticalLayout->addWidget(pBAct);
-
-        pBRest = new QPushButton(verticalLayoutWidget);
+        pBRest = new QPushButton(menuOpc);
         pBRest->setObjectName(QStringLiteral("pBRest"));
+        pBRest->setGeometry(QRect(10, 70, 111, 51));
         QPalette palette1;
         palette1.setBrush(QPalette::Active, QPalette::WindowText, brush);
         palette1.setBrush(QPalette::Active, QPalette::Button, brush1);
@@ -154,9 +144,6 @@ public:
         pBRest->setPalette(palette1);
         pBRest->setAutoFillBackground(false);
         pBRest->setStyleSheet(QStringLiteral("background: rgba(50,50,50,100)"));
-
-        verticalLayout->addWidget(pBRest);
-
 
         retranslateUi(menuOpc);
 

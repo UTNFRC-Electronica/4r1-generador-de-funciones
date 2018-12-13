@@ -6,7 +6,7 @@
 ** WARNING! All changes made in this file will be lost!
 *****************************************************************************/
 
-#include "../../GUI-g-ADAPTADO/GUI-rpi/selondas.h"
+#include "../../GUI-REESTRUCTURADO/GUI-rpi/selondas.h"
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetatype.h>
 #if !defined(Q_MOC_OUTPUT_REVISION)

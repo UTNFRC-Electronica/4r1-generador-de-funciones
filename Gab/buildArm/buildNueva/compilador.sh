@@ -229,28 +229,28 @@ int main(void){
 	if (entrada && salida) {
     		while ((c = getc(entrada)) != EOF){
 			for (int i=0; i<8; i++){
-				if(c=='1'){
-					switch(i){
-						case 0: fputs(\"\tstr\t r6, [r3, #40]\n\", salida); break;
-						case 1: fputs(\"\tstr\t r5, [r3, #40]\n\", salida); break;
-						case 2: fputs(\"\tstr\t r4, [r3, #40]\n\", salida); break;
-						case 3: fputs(\"\tstr\t lr, [r3, #40]\n\", salida); break;
-						case 4: fputs(\"\tstr\t ip, [r3, #40]\n\", salida); break;
-						case 5: fputs(\"\tstr\t r0, [r3, #40]\n\", salida); break;
-						case 6: fputs(\"\tstr\t r1, [r3, #40]\n\", salida); break;
-						case 7: fputs(\"\tstr\t r2, [r3, #40]\n\", salida); break;
-					}
-				}
 				if(c=='0'){
 					switch(i){
-						case 0: fputs(\"\tstr\t r6, [r3, #28]\n\", salida); break;
-						case 1: fputs(\"\tstr\t r5, [r3, #28]\n\", salida); break;
-						case 2: fputs(\"\tstr\t r4, [r3, #28]\n\", salida); break;
-						case 3: fputs(\"\tstr\t lr, [r3, #28]\n\", salida); break;
-						case 4: fputs(\"\tstr\t ip, [r3, #28]\n\", salida); break;
-						case 5: fputs(\"\tstr\t r0, [r3, #28]\n\", salida); break;
-						case 6: fputs(\"\tstr\t r1, [r3, #28]\n\", salida); break;
-						case 7: fputs(\"\tstr\t r2, [r3, #28]\n\", salida); break;
+						case 7: fputs(\"\tstr\t r6, [r3, #40]\n\", salida); break;
+						case 6: fputs(\"\tstr\t r5, [r3, #40]\n\", salida); break;
+						case 5: fputs(\"\tstr\t r4, [r3, #40]\n\", salida); break;
+						case 4: fputs(\"\tstr\t lr, [r3, #40]\n\", salida); break;
+						case 3: fputs(\"\tstr\t ip, [r3, #40]\n\", salida); break;
+						case 2: fputs(\"\tstr\t r0, [r3, #40]\n\", salida); break;
+						case 1: fputs(\"\tstr\t r1, [r3, #40]\n\", salida); break;
+						case 0: fputs(\"\tstr\t r2, [r3, #40]\n\", salida); break;
+					}
+				}
+				if(c=='1'){
+					switch(i){
+						case 7: fputs(\"\tstr\t r6, [r3, #28]\n\", salida); break;
+						case 6: fputs(\"\tstr\t r5, [r3, #28]\n\", salida); break;
+						case 5: fputs(\"\tstr\t r4, [r3, #28]\n\", salida); break;
+						case 4: fputs(\"\tstr\t lr, [r3, #28]\n\", salida); break;
+						case 3: fputs(\"\tstr\t ip, [r3, #28]\n\", salida); break;
+						case 2: fputs(\"\tstr\t r0, [r3, #28]\n\", salida); break;
+						case 1: fputs(\"\tstr\t r1, [r3, #28]\n\", salida); break;
+						case 0: fputs(\"\tstr\t r2, [r3, #28]\n\", salida); break;
 					}
 				}
 				c = getc(entrada);
@@ -268,7 +268,6 @@ int main(void){
 echo "Le mando los datos al Arduino"
 sudo stty -F /dev/ttyACM0 115200 cs8 -cstopb -parenb
 cat /dev/ttyACM0&
-sleep 1
 head -n 1 caracteristicas > /dev/ttyACM0
 echo "Comienzo el traslado de datos"
 echo "$datos1" > programa.s
@@ -288,4 +287,4 @@ echo 'Le di permisos de ejecucion'
 sudo nice -n -20 taskset 0x8 ./ejecutable &
 echo 'Lo comence a ejecutar'
 echo 'Configure el proceso para que se ejecute solo en el tercer nucleo'
-echo '1' > estado
+echo -n '1' > estado

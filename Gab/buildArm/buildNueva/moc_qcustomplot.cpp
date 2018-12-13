@@ -6,7 +6,7 @@
 ** WARNING! All changes made in this file will be lost!
 *****************************************************************************/
 
-#include "../../GUI-g-ADAPTADO/GUI-rpi/qcustomplot.h"
+#include "../../GUI-REESTRUCTURADO/GUI-rpi/qcustomplot.h"
 #include <QtCore/qbytearray.h>
 #include <QtCore/qmetatype.h>
 #include <QtCore/QSharedPointer>

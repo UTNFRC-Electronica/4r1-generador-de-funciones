@@ -14,6 +14,7 @@ MainWindow::MainWindow(QWidget *parent) :
     c_muestras_arb=80;
     punt_e=0;
     act_estado=0;
+    actualizandob=false;
 
     opcVppOffset=new opciones(this);
     opcFreq=new opciones(this);
@@ -38,7 +39,8 @@ MainWindow::MainWindow(QWidget *parent) :
     sOndas->hide();
     mOpc->hide();
     ui->label_espera->hide();
-    ui->label_6->setVisible(false);
+    //ui->label_6->setVisible(false);
+    ui->label_6->setWindowOpacity(150);
 
     connect(opcVppOffset,SIGNAL(valor_cambiado(int)),this,SLOT(leer_valores(int)));
     connect(opcFreq,SIGNAL(valor_cambiado(int)),this,SLOT(leer_valores(int)));
@@ -389,6 +391,7 @@ void MainWindow::tyv_valores()
         actualizar();
     }
 
+    actualizandob=true;
     lectura_estado_act->open(QIODevice::WriteOnly);
     lectura_estado_act->write("0");
     lectura_estado_act->close();
@@ -493,9 +496,9 @@ void MainWindow::tyv_valores()
     if(configuracion_act.onda == 3)
         arb_rango=arb_rango_viejo;
 
-    system("./compilador.sh");
+    system("./compilador.sh &");
 
-    ui->label_6->setVisible(false);
+    //ui->label_6->setVisible(false);
     mOpc->hide();
 }
 
@@ -511,7 +514,7 @@ void MainWindow::leer_estado_f(){
         }
     }
 
-    if(cltmp == '0') {
+    if(cltmp == '0' || (actualizandob && actualizando == 0) ) {
         actualizando=1;
 
         if(!(ui->label_espera->isVisible()))
@@ -566,6 +569,7 @@ void MainWindow::leer_estado_f(){
         if(actualizando == 1){
             leer_estado->stop();
             actualizando=0;
+            actualizandob=false;
         }
     }
 }
@@ -578,7 +582,7 @@ void MainWindow::restablecer_arb()
         mod_arb(true);
         actualizar();
 
-        ui->label_6->setVisible(false);
+        //ui->label_6->setVisible(false);
         mOpc->hide();
     }
 }
@@ -863,7 +867,7 @@ void MainWindow::mousePress(QMouseEvent* evento)
         puntitos->stop();
 
     if(mOpc->isVisible()) {
-        ui->label_6->setVisible(false);
+       // ui->label_6->setVisible(false);
         mOpc->hide();
     }
 
@@ -965,12 +969,12 @@ void MainWindow::on_pBopc_clicked()
 {
     if(mOpc->isVisible() == false) {
         leer_estado->start();
-        ui->label_6->setVisible(true);
+       // ui->label_6->setVisible(true);
         mOpc->show();
     }
     else{
         leer_estado->stop();
-        ui->label_6->setVisible(false);
+        //ui->label_6->setVisible(false);
         mOpc->hide();
     }
 }

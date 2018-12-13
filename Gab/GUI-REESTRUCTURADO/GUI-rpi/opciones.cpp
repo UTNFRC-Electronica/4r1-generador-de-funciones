@@ -133,7 +133,7 @@ void opciones::cargar_valor(int avalor1, char esc)
     valortemp=valor1;
 
     if(valor1<100){
-        ui->Sl1->setRange(1,99);
+        ui->Sl1->setRange(2,99);
         mult=1;
     }
     else if (valor1<200) {
@@ -405,7 +405,8 @@ void opciones::on_PBCB_clicked()
 
 void opciones::on_pBafs_clicked()
 {
-    valor1++;
+    if(valor1 < 99)
+        valor1++;
 
     ui->Sl1->setValue(valor1);
 
@@ -413,7 +414,8 @@ void opciones::on_pBafs_clicked()
 }
 void opciones::on_pBafb_clicked()
 {
-    valor1--;
+    if(valor1 > 1)
+        valor1--;
 
     ui->Sl1->setValue(valor1);
 

@@ -64,6 +64,7 @@ public:
     QFile *lectura_estado_act;
     int punt_e;
     int actualizando;
+    bool actualizandob;
 
     opciones *opcVppOffset;
     opciones *opcFreq;

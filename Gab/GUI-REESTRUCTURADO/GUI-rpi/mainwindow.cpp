@@ -38,6 +38,7 @@ MainWindow::MainWindow(QWidget *parent) :
     sOndas->hide();
     mOpc->hide();
     ui->label_espera->hide();
+    ui->label_6->setVisible(false);
 
     connect(opcVppOffset,SIGNAL(valor_cambiado(int)),this,SLOT(leer_valores(int)));
     connect(opcFreq,SIGNAL(valor_cambiado(int)),this,SLOT(leer_valores(int)));
@@ -222,7 +223,7 @@ void MainWindow::actualizar()
 
         QVector<double> x(c_muestras+1),y(c_muestras+1);
 
-        for(unsigned int i=0;i<c_muestras+1;i++) {
+        for(int i=0;i<c_muestras+1;i++) {
             x[i]=limx*i/c_muestras;
             c1=2*PI*configuracion_act.freq*qPow(10,configuracion_act.freq_mult);
             y[i]=((configuracion_act.vpp)/2)*qSin(c1*(x[i])*qPow(10,-(configuracion_act.freq_mult+3)))+configuracion_act.offset;
@@ -242,7 +243,7 @@ void MainWindow::actualizar()
         QVector<double> x(c_muestras+1),y(c_muestras+1);
         double xt;
 
-        for(unsigned int i=0;i<c_muestras+1;i++) {
+        for(int i=0;i<c_muestras+1;i++) {
             x[i]=limx*i/c_muestras;
 
             xt=x[i]-lim_sup1*(int)((x[i])/lim_sup1);
@@ -267,7 +268,7 @@ void MainWindow::actualizar()
         QVector<double> x(c_muestras+1),y(c_muestras+1);
         double xt;
 
-        for(unsigned int i=0;i<c_muestras+1;i++) {
+        for(int i=0;i<c_muestras+1;i++) {
             x[i]=limx*i/c_muestras;
 
             xt=x[i]-lim_sup1*(int)((x[i])/lim_sup1);
@@ -376,7 +377,7 @@ void MainWindow::tyv_valores()
     std::bitset<8> *bstemp;
     float fftemp;
     double ddtemp, sum=0;
-    int arb_rango_viejo;
+    int arb_rango_viejo=0;
 
     Vmax=-100;
     Vmin=100;
@@ -494,6 +495,7 @@ void MainWindow::tyv_valores()
 
     system("./compilador.sh");
 
+    ui->label_6->setVisible(false);
     mOpc->hide();
 }
 
@@ -576,8 +578,7 @@ void MainWindow::restablecer_arb()
         mod_arb(true);
         actualizar();
 
-        ui->label_espera->hide();
-        ui->grafico->setEnabled(true);
+        ui->label_6->setVisible(false);
         mOpc->hide();
     }
 }
@@ -808,7 +809,7 @@ void MainWindow::on_pBVpp_clicked()
 
 void MainWindow::on_pBfreq_clicked()
 {
-    char el;
+    char el='e';
 
     switch (configuracion_act.freq_mult) {
     case 0: {
@@ -861,8 +862,10 @@ void MainWindow::mousePress(QMouseEvent* evento)
     if(puntitos->isActive())
         puntitos->stop();
 
-    if(mOpc->isVisible())
+    if(mOpc->isVisible()) {
+        ui->label_6->setVisible(false);
         mOpc->hide();
+    }
 
     if(sOndas->isVisible())
         sOndas->hide();
@@ -962,10 +965,12 @@ void MainWindow::on_pBopc_clicked()
 {
     if(mOpc->isVisible() == false) {
         leer_estado->start();
+        ui->label_6->setVisible(true);
         mOpc->show();
     }
     else{
         leer_estado->stop();
+        ui->label_6->setVisible(false);
         mOpc->hide();
     }
 }

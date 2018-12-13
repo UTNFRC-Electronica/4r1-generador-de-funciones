@@ -33,7 +33,7 @@ void opciones::inic(int opc)
         ui->pushButton->setVisible(true);
         ui->lbSl1->setText("Vpp");
         ui->lbSl2->setText("Offset");
-        ui->Sl1->setRange(0,200);
+        ui->Sl1->setRange(1,200);
         ui->Sl2->setRange(-40,40);
         ui->Sl1->setValue(valor1);
         ui->Sl2->setValue(valor2);

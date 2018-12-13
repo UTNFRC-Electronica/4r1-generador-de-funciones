@@ -7,5 +7,8 @@
         <file>opc.png</file>
         <file>fAr.png</file>
         <file>fAb.png</file>
+        <file>logo.png</file>
+        <file>nombre_logo.png</file>
+        <file>logoutn.png</file>
     </qresource>
 </RCC>

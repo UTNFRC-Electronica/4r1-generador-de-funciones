@@ -1,4 +1,43 @@
 \chapter{Interfaz Gráfica}
 \section{Desarrollo}
-La interfaz gráfica fue desarrollada en C++ con el IDE de Qt Creator 4.7.0, utilizando las librerías Open Source de Qt junto con las de QCustomPlot y el compilador QMake 5.11.0.\\
-El sistema hace llamadas a un programa de compilación explicado más adelante para generar la señal expresada en el programa
+La interfaz gráfica fue desarrollada en C++ con el IDE de Qt Creator 4.7.0, utilizando las librerías Open Source de Qt junto con las de QCustomPlot y el compilador QMake 5.11.0.
+
+El sistema hace llamadas a un programa de compilación explicado más adelante para generar la señal expresada en el software de interfaz gráfica, comunicándose con este a través de lectura y/o escritura de archivos. Al iniciar el programa carga la configuración de señal anteriormente utilizada antes de que se apague el dispositivo.
+
+Se buscó una interfaz gráfica de usuario (GUI) con las funcionalidades necesarias para un cómodo uso en la pantalla que utilizamos para el generador, siendo este de un tamaño relativamente pequeño, de tal forma que se pueda modificar la señal generada al antojo del usuario. Pudiendo variar la señal tanto en frecuencia, como en amplitud de salida o tensión de desplazamiento (offset).
+
+Se procederá a explicar varias de estas funcionalidades junto con su uso en la interfaz.
+
+\section{Capturas y referencias}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\linewidth]{../img/gui2-m.png}
+	\includegraphics[width=0.8\linewidth]{../img/gui1-m.png}
+	\caption{Referencias de botones y menús 1}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.86\linewidth]{../img/guimen2.png}
+	\caption{Referencias de botones y menús 2}
+\end{figure}
+
+\section{Explicación de referencias}
+\begin{enumerate}[A]
+	\item Gráfico de muestreo y modificación de señal.
+	\item Botón de menú de selección de amplitud y offset.
+	\item Botón de menú de selección de frecuencia.
+	\item Botón de menú de selección de onda.
+	\item Botón de zoom en función arbitraria o indicador de límite superior de muestreo de tensión en gráfico.
+	\item Indicador de frecuencia máxima muestreada en gráfico.
+	\item Botón de menú de opciones.
+	\item Slider de selección de amplitud (Menú de selección de amplitud y offset).
+	\item Slider de selección de Offset (Menú de selección de amplitud y offset).
+	\item Slider de selección de frecuencia (Menú de selección de frecuencia).
+	\item Botones de aumento y disminución unitaria de valor de frecuencia, ajuste fino (Menú de selección de frecuencia).
+	\item Botones de aumento y disminución de multiplicador de valor de frecuencia (Menú de selección de frecuencia).
+	\item Botones de aumento y disminución de valor de centena de frecuencia (Menú de selección de frecuencia).
+	\item Botón de actualizar señal (generador de puntos y llamador de programa de compilación), menú de opciones.
+	\item Botón de restablecer señal (reinicia señal arbitraria y pone en una señal constante nula la salida del generador), menú de opciones.
+\end{enumerate}
+
+

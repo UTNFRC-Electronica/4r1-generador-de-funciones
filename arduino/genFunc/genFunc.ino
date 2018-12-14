@@ -1,4 +1,4 @@
-const int rele = 12;
+const int rele = 35;
 const int dacp[8] = {22, 24, 26, 28, 30, 32, 34, 36}; // MSB --> LSB
 const int dacn[8] = {38, 40, 42, 45, 46, 48, 50, 52}; // MSB --> LSB
 

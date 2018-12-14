@@ -1,4 +1,4 @@
-const int rele = 31;
+const int rele = 12;
 const int dacp[8] = {22, 24, 26, 28, 30, 32, 34, 36}; // MSB --> LSB
 const int dacn[8] = {38, 40, 42, 45, 46, 48, 50, 52}; // MSB --> LSB
 
@@ -14,7 +14,7 @@ bool digital[8] = {0, 0, 0, 0, 0, 0, 0, 0};
 void setup()
 {
   pinMode(rele, OUTPUT); // rele en 0, Offset Positivo.
-  digitalWrite(rele, LOW); // Se inicializa el rele en 0
+  digitalWrite(rele, HIGH); // Se inicializa el rele en 0
 
   for(int i=0; i<8; i++)
   {
@@ -72,7 +72,7 @@ void configDAC(bool tOffset, float offset)
   
   if(tOffset == 0)
   {    
-    digitalWrite(rele, LOW);
+    digitalWrite(rele, HIGH);
 
     Serial.println(offset);
 
@@ -85,7 +85,7 @@ void configDAC(bool tOffset, float offset)
 
   else
   {
-    digitalWrite(rele, HIGH);
+    digitalWrite(rele, LOW);
 
     Serial.println(offset);
     

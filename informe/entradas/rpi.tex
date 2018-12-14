@@ -1,0 +1,18 @@
+\section{Raspberry Pi}
+La Raspberry Pi 3B/3B+i\footnote{El sistema fue corroborado en estas placas, en Raspberry Pi 1(A o B) el sistema \textbf{no} funcionara, ya que todo el proceso de generacion de señal es sumamente dependiente de la disponibilidad de mas de un nucleo de procesamiento. Y en cuanto a Raspberry Pi 2B, el sistema no fue corroborado alli, pero deberia ser capaz de funcionar correctamente.} es el centro del sistema.
+
+Se utilizo el sistema operativo Raspbian, un sistema GNU/Linux basado en la distrubucion Debian.
+
+Se le realizaron grandes modificaciones al sistema, para lograr hacerlo funcionar en un modo cuasi-realtime.
+\begin{itemize}
+	\item Se le aplico el parche PREEMPT-RT al kernel Linux.
+	\item Se removieron todos los procesos de sistema que no eran absolutamente necesarios
+	\item Se desactivo el entorno de escritorio, y se hicieron las modificaciones necesarias para que la unica aplicacion que consume recursos graficos es nuestra aplicacion desarrollada en Qt5.
+	\item Se restringieron los nucleos de procesador asignados al kernel, para que este, junto a todo el sistema, ocupe solamente uno, y haya la menor cantidad de interrupciones en el procesador.
+	\item Se configuraron los parametros de arranque, para que la frecuencia no se maneje de forma dinamica con la carga, sino que sea de un valor conocido, y constante durante toda la ejecucion de los programas, esto es necesario ya que las instrucciones de Assembly se correlacionan con la frecuencia de la señal de salida.
+	\item Se le asigno un nucleo aislado al proceso en Assembly que togglea los pines
+	\item Se configuro tambien, que la frecuencia de la memoria sea menor a la frecuencia del procesador, para que las interrupciones del procesador influyan lo menor posible en el toggling de los pines
+\end{itemize}
+
+\subsection{Codigo Assembly}
+El codigo que se encarga de generar las señales digitales que necesita el DAC esta escrito en Assembly, en realidad se programo en C, con la libreria WiringPi para control de pines, y luego se compilo ese C a un Assembly intermedio, el cual luego se optimizo para togglear pines de datos de manera sucesiva, para que los 8 pines conmuten lo mas juntos posibles, asi logrando un valor de tension estable en el DAC.

@@ -855,4 +855,19 @@ F 3 "~" H 3550 600 50  0001 C CNN
 	1    3550 600 
 	0    -1   -1   0   
 $EndComp
+$Comp
+L Connector:Screw_Terminal_01x02 J5
+U 1 1 5C126AFA
+P 7200 5950
+F 0 "J5" H 7280 5942 50  0000 L CNN
+F 1 "Screw_Terminal_01x02" H 7280 5851 50  0000 L CNN
+F 2 "TerminalBlock:TerminalBlock_bornier-2_P5.08mm" H 7200 5950 50  0001 C CNN
+F 3 "~" H 7200 5950 50  0001 C CNN
+	1    7200 5950
+	1    0    0    -1  
+$EndComp
+Text GLabel 7000 5950 0    50   Input ~ 0
+OUT
+Text GLabel 7000 6050 0    50   Input ~ 0
+GND
 $EndSCHEMATC

@@ -581,10 +581,25 @@ void MainWindow::restablecer_arb()
         definir_muestras();
         mod_arb(true);
         actualizar();
-
-        //ui->label_6->setVisible(false);
-        mOpc->hide();
     }
+
+    escritura_valores2->open(QIODevice::WriteOnly | QIODevice::Text);
+    QTextStream escout2(escritura_valores2);
+
+    escritura_valores->open(QIODevice::WriteOnly | QIODevice::Text);
+    QTextStream escout(escritura_valores);
+
+    escout<<"00000000"<<endl;
+    escout2<<"+0.00";
+
+    escritura_valores2->close();
+    escritura_valores->close();
+
+    system("./compilador.sh &");
+
+    //ui->label_6->setVisible(false);
+    leer_estado->stop();
+    mOpc->hide();
 }
 
 void MainWindow::acomodar_limx()

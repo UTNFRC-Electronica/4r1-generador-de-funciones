@@ -1,0 +1,5 @@
+\babel@toc {spanish}{}
+\contentsline {chapter}{\numberline {1}Introducci\IeC {\'o}n}{1}{chapter.1}
+\contentsline {section}{\numberline {1.1}Objetivo}{1}{section.1.1}
+\contentsline {section}{\numberline {1.2}Diagrama de bloques}{2}{section.1.2}
+\contentsline {subsection}{Alimentaciones (Ex)}{2}{section*.3}

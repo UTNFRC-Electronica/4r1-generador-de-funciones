@@ -8,6 +8,11 @@
 \contentsline {section}{\numberline {2.1}Desarrollo}{4}{section.2.1}
 \contentsline {section}{\numberline {2.2}Capturas y referencias}{5}{section.2.2}
 \contentsline {section}{\numberline {2.3}Explicaci\IeC {\'o}n de referencias}{6}{section.2.3}
-\contentsline {chapter}{\numberline {3}Raspberry Pi}{8}{chapter.3}
-\contentsline {section}{\numberline {3.1}Codigo Assembly}{8}{section.3.1}
-\contentsline {section}{\numberline {3.2}Conexiones}{9}{section.3.2}
+\contentsline {section}{\numberline {2.4}Funcionalidades principales}{7}{section.2.4}
+\contentsline {section}{\numberline {2.5}Representaci\IeC {\'o}n de funciones}{7}{section.2.5}
+\contentsline {subsection}{Senoidal}{7}{section*.9}
+\contentsline {subsection}{Cuadrada}{8}{section*.10}
+\contentsline {subsection}{Triangular}{8}{section*.11}
+\contentsline {chapter}{\numberline {3}Raspberry Pi}{9}{chapter.3}
+\contentsline {section}{\numberline {3.1}Codigo Assembly}{9}{section.3.1}
+\contentsline {section}{\numberline {3.2}Conexiones}{10}{section.3.2}

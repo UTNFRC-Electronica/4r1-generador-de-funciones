@@ -40,4 +40,54 @@ Se procederá a explicar varias de estas funcionalidades junto con su uso en la 
 	\item Botón de restablecer señal (reinicia señal arbitraria y pone en una señal constante nula la salida del generador), menú de opciones.
 \end{enumerate}
 
+\section{Funcionalidades principales}
+\begin{itemize}
+	\item El gráfico es dibujado por la librería QCustomPlot.
+	\item Cada vez que es actualizado el valor de frecuencia se calcula la cantidad de puntos a tomar para muestrear la señal en el DAC.
+		\begin{itemize}
+			\item Se define una macro que representa el valor de muestras cada 1 milisegundo que debe tomar el sistema, este después es utilizado para tomar un valor proporcional que va a ser utilizado para generar la señal en la pantalla.
+			\item Si bien este valor puede ser cualquiera para la toma de muestras, la cantidad de valores representados en pantalla van a variar de 5 a 1000 para evitar procesamiento innecesario y permitir una correcta modificación de los puntos en el modo de señal arbitraria.
+		\end{itemize}
+	\item Al actualizar los valores se discretiza la seña continua mostrada en pantalla tomando interpolaciones de valores entre los de las muestras calculadas o dibujadas.
+\end{itemize}
+
+\section{Representación de funciones}
+\subsection{Senoidal}
+
+\begin{center}\includegraphics[width=0.7\linewidth]{../img/guisen.png}
+\end{center}
+
+\begin{equation*}
+	y[n]=A \cdot \sen{(2 \pi \cdot f \cdot n)} + \text{Offset}
+\end{equation*}
+
+\subsection{Cuadrada}
+
+\begin{center}\includegraphics[width=0.7\linewidth]{../img/guicuad.png}
+\end{center}
+
+\begin{equation*}
+	\begin{cases}
+		y[n]=A + \text{Offset} \quad if~(n<\frac{T}{2})\\
+		y[n]=-A + \text{Offset} \quad if~(n \geq \frac{T}{2})
+	\end{cases}
+\end{equation*}
+
+\subsection{Triangular}
+
+\begin{center}\includegraphics[width=0.7\linewidth]{../img/guitriag.png}
+\end{center}
+
+\begin{equation*}
+	\begin{cases}
+		y[n]=\frac{4}{T} \cdot A \cdot n + \text{Offset} \quad if~(n<\frac{T}{4}) \\
+		y[n]=- \frac{4}{T} \cdot A \cdot n + 2 \cdot T + \text{Offset} \quad if~(n \geq \frac{T}{4} \wedge n < \frac{3}{4} \cdot T) \\
+		y[n]=\frac{4}{T} \cdot A \cdot n - 4 \cdot T + \text{Offset} \quad if~(n \geq \frac{3}{4} \cdot T)
+	\end{cases}
+\end{equation*}
+
+\subsection{Arbitraria}
+
+\begin{center}\includegraphics[width=0.7\linewidth]{../img/guiarb.png}
+\end{center}
 

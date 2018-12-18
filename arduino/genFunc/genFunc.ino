@@ -66,15 +66,13 @@ void bin(byte valConv)
 
 void configDAC(bool tOffset, float offset)
 {
-  byte valor = mapeo(offset, 0.0, 4.0, 0.0, 255.0);
+  byte valor = mapeo(offset, 0.0, 5.0, 0.0, 255.0);
   
   bin(valor);
   
   if(tOffset == 0)
   {    
     digitalWrite(rele, HIGH);
-
-    Serial.println(offset);
 
     for(int i=7; i>=0; i--)
       digitalWrite(dacn[i], LOW);
@@ -86,8 +84,6 @@ void configDAC(bool tOffset, float offset)
   else
   {
     digitalWrite(rele, LOW);
-
-    Serial.println(offset);
     
     for(int i=7; i>=0; i--)
       digitalWrite(dacp[i], LOW);
